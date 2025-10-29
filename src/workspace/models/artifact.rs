@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Artifact {}
+#[serde(transparent)]
+pub struct Artifact {
+    pub value: String,
+}
 
 impl Artifact {
-    pub fn new() -> Artifact {
-        Artifact {}
+    pub fn new(value: String) -> Artifact {
+        Artifact { value }
     }
 }

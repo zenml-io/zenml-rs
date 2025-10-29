@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct RunOnceStartTime {}
+#[serde(transparent)]
+pub struct RunOnceStartTime {
+    pub value: String,
+}
 
 impl RunOnceStartTime {
-    pub fn new() -> RunOnceStartTime {
-        RunOnceStartTime {}
+    pub fn new(value: String) -> RunOnceStartTime {
+        RunOnceStartTime { value }
     }
 }

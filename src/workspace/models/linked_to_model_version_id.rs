@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct LinkedToModelVersionId {}
+#[serde(transparent)]
+pub struct LinkedToModelVersionId {
+    pub value: String,
+}
 
 impl LinkedToModelVersionId {
-    pub fn new() -> LinkedToModelVersionId {
-        LinkedToModelVersionId {}
+    pub fn new(value: String) -> LinkedToModelVersionId {
+        LinkedToModelVersionId { value }
     }
 }

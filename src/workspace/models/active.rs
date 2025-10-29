@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Active {}
+#[serde(transparent)]
+pub struct Active {
+    pub value: bool,
+}
 
 impl Active {
-    pub fn new() -> Active {
-        Active {}
+    pub fn new(value: bool) -> Active {
+        Active { value }
     }
 }

@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -86,42 +89,9 @@ pub async fn create_project_api_v1_projects_post(
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_project_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateProjectApiV1ProjectsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Deletes a project.  Args:     project_name_or_id: Name or ID of the project.
@@ -135,47 +105,13 @@ pub async fn delete_project_api_v1_projects_project_name_or_id_delete(
     let uri_str = format!(
         "{}/api/v1/projects/{project_name_or_id}",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.to_string()
+        project_name_or_id = p_path_project_name_or_id
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteProjectApiV1ProjectsProjectNameOrIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a project for given name.  # noqa: DAR401  Args:     project_name_or_id: Name or ID of the project.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The requested project.
@@ -191,48 +127,14 @@ pub async fn get_project_api_v1_projects_project_name_or_id_get(
     let uri_str = format!(
         "{}/api/v1/projects/{project_name_or_id}",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.to_string()
+        project_name_or_id = p_path_project_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetProjectApiV1ProjectsProjectNameOrIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets statistics of a project.  # noqa: DAR401  Args:     project_name_or_id: Name or ID of the project to get statistics for.     auth_context: Authentication context.  Returns:     Project statistics.
@@ -249,45 +151,11 @@ pub async fn get_project_statistics_api_v1_projects_project_name_or_id_statistic
     let uri_str = format!(
         "{}/api/v1/projects/{project_name_or_id}/statistics",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.to_string()
+        project_name_or_id = p_path_project_name_or_id
     );
-    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+    let req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectStatistics`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectStatistics`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetProjectStatisticsApiV1ProjectsProjectNameOrIdStatisticsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Lists all projects in the organization.  Args:     project_filter_model: Filter model used for pagination, sorting,         filtering,     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     A list of projects.
@@ -299,8 +167,8 @@ pub async fn list_projects_api_v1_projects_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     name: Option<&str>,
     display_name: Option<&str>,
 ) -> Result<models::PageProjectResponse, Error<ListProjectsApiV1ProjectsGetError>> {
@@ -335,13 +203,13 @@ pub async fn list_projects_api_v1_projects_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -349,49 +217,16 @@ pub async fn list_projects_api_v1_projects_get(
     if let Some(ref param_value) = p_query_display_name {
         req_builder = req_builder.query(&[("display_name", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageProjectResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageProjectResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListProjectsApiV1ProjectsGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
-/// Get a project for given name.  # noqa: DAR401  Args:     project_name_or_id: Name or ID of the project to update.     project_update: the project to use to update  Returns:     The updated project.
+/// Get a project for given name.  # noqa: DAR401  Args: project_name_or_id: Name or ID of the project to update.     project_update: the project to use to update  Returns:     The updated project.
 pub async fn update_project_api_v1_projects_project_name_or_id_put(
     configuration: &configuration::Configuration,
     project_name_or_id: &str,
     project_update: models::ProjectUpdate,
 ) -> Result<models::ProjectResponse, Error<UpdateProjectApiV1ProjectsProjectNameOrIdPutError>> {
-    // add a prefix to parameters to efficiently prevent name collisions
     let p_path_project_name_or_id = project_name_or_id;
     let p_body_project_update = project_update;
 
@@ -402,40 +237,7 @@ pub async fn update_project_api_v1_projects_project_name_or_id_put(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_project_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateProjectApiV1ProjectsProjectNameOrIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

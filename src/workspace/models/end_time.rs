@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct EndTime {}
+#[serde(transparent)]
+pub struct EndTime {
+    pub value: String,
+}
 
 impl EndTime {
-    pub fn new() -> EndTime {
-        EndTime {}
+    pub fn new(value: String) -> EndTime {
+        EndTime { value }
     }
 }

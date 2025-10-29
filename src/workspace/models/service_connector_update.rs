@@ -27,7 +27,7 @@ pub struct ServiceConnectorUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub connector_type: Option<Option<Box<models::TheTypeOfServiceConnector1>>>,
+    pub connector_type: Option<Option<Box<models::TheTypeOfServiceConnector>>>,
     #[serde(
         rename = "description",
         default,

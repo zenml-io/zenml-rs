@@ -33,8 +33,8 @@ pub async fn execute_request<A: DeserializeOwned, E: DeserializeOwned>(
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(ApiError::from),
-            ContentType::Text => return Err(ApiError::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::WorkspaceRead`"))),
-            ContentType::Unsupported(unknown_type) => return Err(ApiError::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::WorkspaceRead`")))),
+            ContentType::Text => Err(ApiError::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::WorkspaceRead`"))),
+            ContentType::Unsupported(unknown_type) => Err(ApiError::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::WorkspaceRead`")))),
         }
     } else {
         let content = resp.text().await?;

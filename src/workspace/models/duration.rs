@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Duration {}
+#[serde(transparent)]
+pub struct Duration {
+    pub value: u32,
+}
 
 impl Duration {
-    pub fn new() -> Duration {
-        Duration {}
+    pub fn new(value: u32) -> Duration {
+        Duration { value }
     }
 }

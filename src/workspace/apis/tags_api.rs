@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -81,41 +84,9 @@ pub async fn create_tag_api_v1_tags_post(
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_tag_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TagResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TagResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateTagApiV1TagsPostError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Delete a tag by ID.  Args:     tag_id: The ID of the tag to delete.
@@ -131,45 +102,11 @@ pub async fn delete_tag_api_v1_tags_tag_id_delete(
         configuration.base_path,
         tag_id = crate::workspace::apis::urlencode(p_path_tag_id)
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteTagApiV1TagsTagIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a tag by ID.  Args:     tag_id: The ID of the tag to get.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The tag with the given ID.
@@ -192,40 +129,8 @@ pub async fn get_tag_api_v1_tags_tag_id_get(
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TagResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TagResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetTagApiV1TagsTagIdGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get tags according to query filters.  Args:     tag_filter_model: Filter model used for pagination, sorting,         filtering     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The tags according to query filters.
@@ -237,10 +142,10 @@ pub async fn list_tags_api_v1_tags_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
     name: Option<&str>,
     color: Option<models::ColorVariants>,
     exclusive: Option<bool>,
@@ -281,19 +186,19 @@ pub async fn list_tags_api_v1_tags_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -307,40 +212,8 @@ pub async fn list_tags_api_v1_tags_get(
     if let Some(ref param_value) = p_query_resource_type {
         req_builder = req_builder.query(&[("resource_type", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageTagResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageTagResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListTagsApiV1TagsGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates a tag.  Args:     tag_id: ID of the tag to update.     tag_update_model: Tag to use for the update.  Returns:     The updated tag.
@@ -360,39 +233,7 @@ pub async fn update_tag_api_v1_tags_tag_id_put(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_tag_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TagResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TagResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateTagApiV1TagsTagIdPutError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

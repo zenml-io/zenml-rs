@@ -108,11 +108,7 @@ impl WorkspaceRead {
             is_managed: None,
             enrollment_key: None,
             zenml_service: Box::new(zenml_service),
-            mlflow_service: if let Some(x) = mlflow_service {
-                Some(Box::new(x))
-            } else {
-                None
-            },
+            mlflow_service: mlflow_service.map(Box::new),
             usage_counts,
             desired_state,
             state_reason,

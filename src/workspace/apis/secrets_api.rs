@@ -9,7 +9,13 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::{
+    workspace::{
+        apis::{utils::execute_request, ResponseContent},
+        models,
+    },
+    workspace_models::ListSecretsRequest,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -122,41 +128,8 @@ pub async fn backup_secrets_api_v1_secrets_operations_backup_put(
     if let Some(ref param_value) = p_query_delete_secrets {
         req_builder = req_builder.query(&[("delete_secrets", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<BackupSecretsApiV1SecretsOperationsBackupPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Creates a secret.  Args:     secret: Secret to create.     workspace_name_or_id: Optional name or ID of the workspace.  Returns:     The created secret.
@@ -175,44 +148,11 @@ pub async fn create_secret_api_v1_secrets_post(
         .request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref param_value) = p_query_workspace_name_or_id {
-        req_builder =
-            req_builder.query(&[("workspace_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("workspace_name_or_id", &param_value.value)]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_secret_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SecretResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SecretResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateSecretApiV1SecretsPostError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Creates a secret.  Args:     secret: Secret to create.     workspace_name_or_id: Optional name or ID of the workspace.  Returns:     The created secret.
@@ -231,55 +171,22 @@ pub async fn create_secret_api_v1_workspaces_workspace_name_or_id_secrets_post(
     let uri_str = format!(
         "{}/api/v1/workspaces/{workspace_name_or_id}/secrets",
         configuration.base_path,
-        workspace_name_or_id = p_path_workspace_name_or_id.unwrap().to_string()
+        workspace_name_or_id = p_path_workspace_name_or_id.unwrap()
     );
     let mut req_builder = configuration
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_secret_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SecretResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SecretResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateSecretApiV1WorkspacesWorkspaceNameOrIdSecretsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Deletes a specific secret using its unique id.  Args:     secret_id: ID of the secret to delete.
 pub async fn delete_secret_api_v1_secrets_secret_id_delete(
     configuration: &configuration::Configuration,
     secret_id: &str,
-) -> Result<serde_json::Value, Error<DeleteSecretApiV1SecretsSecretIdDeleteError>> {
+) -> Result<(), Error<DeleteSecretApiV1SecretsSecretIdDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_secret_id = secret_id;
 
@@ -288,45 +195,12 @@ pub async fn delete_secret_api_v1_secrets_secret_id_delete(
         configuration.base_path,
         secret_id = crate::workspace::apis::urlencode(p_path_secret_id)
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteSecretApiV1SecretsSecretIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    let _: serde_json::Value = execute_request(configuration, req_builder).await?;
+    Ok(())
 }
 
 /// Gets a specific secret using its unique id.  Args:     secret_id: ID of the secret to get.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     A specific secret object.
@@ -349,72 +223,30 @@ pub async fn get_secret_api_v1_secrets_secret_id_get(
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SecretResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SecretResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetSecretApiV1SecretsSecretIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets a list of secrets.  Args:     secret_filter_model: Filter model used for pagination, sorting,         filtering.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     List of secret objects.
 pub async fn list_secrets_api_v1_secrets_get(
     configuration: &configuration::Configuration,
-    hydrate: Option<bool>,
-    sort_by: Option<&str>,
-    logical_operator: Option<models::LogicalOperators>,
-    page: Option<i32>,
-    size: Option<i32>,
-    id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
-    scope_user: Option<&str>,
-    user: Option<models::User1>,
-    name: Option<&str>,
-    private: Option<bool>,
+    request: models::ListSecretsRequest,
 ) -> Result<models::PageSecretResponse, Error<ListSecretsApiV1SecretsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
-    let p_query_hydrate = hydrate;
-    let p_query_sort_by = sort_by;
-    let p_query_logical_operator = logical_operator;
-    let p_query_page = page;
-    let p_query_size = size;
-    let p_query_id = id;
-    let p_query_created = created;
-    let p_query_updated = updated;
-    let p_query_scope_user = scope_user;
-    let p_query_user = user;
-    let p_query_name = name;
-    let p_query_private = private;
+    let ListSecretsRequest {
+        hydrate: p_query_hydrate,
+        sort_by: p_query_sort_by,
+        logical_operator: p_query_logical_operator,
+        page: p_query_page,
+        size: p_query_size,
+        id: p_query_id,
+        created: p_query_created,
+        updated: p_query_updated,
+        scope_user: p_query_scope_user,
+        user: p_query_user,
+        name: p_query_name,
+        private: p_query_private,
+    } = request;
 
     let uri_str = format!("{}/api/v1/secrets", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -435,19 +267,19 @@ pub async fn list_secrets_api_v1_secrets_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -455,40 +287,8 @@ pub async fn list_secrets_api_v1_secrets_get(
     if let Some(ref param_value) = p_query_private {
         req_builder = req_builder.query(&[("private", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageSecretResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageSecretResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListSecretsApiV1SecretsGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Restores all secrets from the backup secrets store into the main secrets store.  Args:     ignore_errors: Whether to ignore individual errors when restoring         secrets and continue with the restore operation until all secrets         have been restored.     delete_secrets: Whether to delete the secrets that have been         successfully restored from the backup secrets store. Setting         this flag effectively moves all secrets from the backup secrets         store to the primary secrets store.
@@ -513,41 +313,8 @@ pub async fn restore_secrets_api_v1_secrets_operations_restore_put(
     if let Some(ref param_value) = p_query_delete_secrets {
         req_builder = req_builder.query(&[("delete_secrets", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<RestoreSecretsApiV1SecretsOperationsRestorePutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates the attribute on a specific secret using its unique id.  Args:     secret_id: ID of the secret to get.     secret_update: the model containing the attributes to update.     patch_values: Whether to patch the secret values or replace them.  Returns:     The updated secret object.
@@ -572,40 +339,7 @@ pub async fn update_secret_api_v1_secrets_secret_id_put(
     if let Some(ref param_value) = p_query_patch_values {
         req_builder = req_builder.query(&[("patch_values", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_secret_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::SecretResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::SecretResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateSecretApiV1SecretsSecretIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

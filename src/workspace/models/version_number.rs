@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct VersionNumber {}
+#[serde(transparent)]
+pub struct VersionNumber {
+    pub value: i32,
+}
 
 impl VersionNumber {
-    pub fn new() -> VersionNumber {
-        VersionNumber {}
+    pub fn new(value: i32) -> VersionNumber {
+        VersionNumber { value }
     }
 }

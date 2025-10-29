@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -49,42 +52,9 @@ pub async fn create_model_version_artifact_link_api_v1_model_version_artifacts_p
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_model_version_artifact_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ModelVersionArtifactResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ModelVersionArtifactResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateModelVersionArtifactLinkApiV1ModelVersionArtifactsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get model version to artifact links according to query filters.  Args:     model_version_artifact_link_filter_model: Filter model used for         pagination, sorting, filtering.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The model version to artifact links according to query filters.
@@ -96,16 +66,16 @@ pub async fn list_model_version_artifact_links_api_v1_model_version_artifacts_ge
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
-    model_version_id: Option<models::ModelVersionId1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
+    model_version_id: Option<models::ModelVersionId>,
     artifact_version_id: Option<models::ArtifactVersionId>,
     artifact_name: Option<&str>,
     only_data_artifacts: Option<bool>,
     only_model_artifacts: Option<bool>,
     only_deployment_artifacts: Option<bool>,
     has_custom_name: Option<bool>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
 ) -> Result<
     models::PageModelVersionArtifactResponse,
     Error<ListModelVersionArtifactLinksApiV1ModelVersionArtifactsGetError>,
@@ -147,21 +117,19 @@ pub async fn list_model_version_artifact_links_api_v1_model_version_artifacts_ge
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model_version_id {
-        req_builder =
-            req_builder.query(&[("model_version_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model_version_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_artifact_version_id {
-        req_builder =
-            req_builder.query(&[("artifact_version_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("artifact_version_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_artifact_name {
         req_builder = req_builder.query(&[("artifact_name", &param_value.to_string())]);
@@ -179,41 +147,8 @@ pub async fn list_model_version_artifact_links_api_v1_model_version_artifacts_ge
         req_builder = req_builder.query(&[("has_custom_name", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageModelVersionArtifactResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageModelVersionArtifactResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListModelVersionArtifactLinksApiV1ModelVersionArtifactsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

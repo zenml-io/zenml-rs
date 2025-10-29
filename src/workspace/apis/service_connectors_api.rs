@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -194,45 +197,11 @@ pub async fn create_service_connector_api_v1_service_connectors_post(
         .request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_connector_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateServiceConnectorApiV1ServiceConnectorsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Creates a service connector.  Args:     connector: Service connector to register.     project_name_or_id: Optional name or ID of the project.  Returns:     The created service connector.
@@ -251,49 +220,15 @@ pub async fn create_service_connector_api_v1_workspaces_project_name_or_id_servi
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/service_connectors",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_connector_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            CreateServiceConnectorApiV1WorkspacesProjectNameOrIdServiceConnectorsPostError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Deletes a service connector.  Args:     connector_id: ID of the service connector.
@@ -312,45 +247,11 @@ pub async fn delete_service_connector_api_v1_service_connectors_connector_id_del
         configuration.base_path,
         connector_id = crate::workspace::apis::urlencode(p_path_connector_id)
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteServiceConnectorApiV1ServiceConnectorsConnectorIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets the list of resources that a service connector can access.  Args:     connector_info: The service connector info.     connector_uuid: The service connector uuid.  Returns:     The list of resources that the service connector configuration has     access to and consumable from UI/CLI.  Raises:     ValueError: If both connector_info and connector_uuid are provided.     ValueError: If neither connector_info nor connector_uuid are provided.
@@ -377,43 +278,10 @@ pub async fn get_resources_based_on_service_connector_info_api_v1_service_connec
     if let Some(ref param_value) = p_query_connector_uuid {
         req_builder = req_builder.query(&[("connector_uuid", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_connector_info);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResourcesInfo`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResourcesInfo`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetResourcesBasedOnServiceConnectorInfoApiV1ServiceConnectorsFullStackResourcesPostError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
-
 /// Returns the requested service connector.  Args:     connector_id: ID of the service connector.     expand_secrets: Whether to expand secrets or not.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The requested service connector.
 pub async fn get_service_connector_api_v1_service_connectors_connector_id_get(
     configuration: &configuration::Configuration,
@@ -442,41 +310,8 @@ pub async fn get_service_connector_api_v1_service_connectors_connector_id_get(
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetServiceConnectorApiV1ServiceConnectorsConnectorIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a service connector client for a service connector and given resource.  This requires the service connector implementation to be installed on the ZenML server, otherwise a 501 Not Implemented error will be returned.  Args:     connector_id: ID of the service connector.     resource_type: Type of the resource to list.     resource_id: ID of the resource to list.  Returns:     A service connector client that can be used to access the given     resource.
@@ -507,42 +342,8 @@ pub async fn get_service_connector_client_api_v1_service_connectors_connector_id
     if let Some(ref param_value) = p_query_resource_id {
         req_builder = req_builder.query(&[("resource_id", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            GetServiceConnectorClientApiV1ServiceConnectorsConnectorIdClientGetError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Returns the requested service connector type.  Args:     connector_type: the service connector type identifier.  Returns:     The requested service connector type.
@@ -561,43 +362,9 @@ pub async fn get_service_connector_type_api_v1_service_connector_types_connector
         configuration.base_path,
         connector_type = crate::workspace::apis::urlencode(p_path_connector_type)
     );
-    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+    let req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorTypeModel`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorTypeModel`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetServiceConnectorTypeApiV1ServiceConnectorTypesConnectorTypeGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// List resources that can be accessed by service connectors.  Args:     filter_model: The filter model to use when fetching service         connectors.     project_name_or_id: Optional name or ID of the project.     auth_context: Authentication context.  Returns:     The matching list of resources that available service     connectors have access to.
@@ -609,10 +376,10 @@ pub async fn list_service_connector_resources_api_v1_service_connectors_resource
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
     name: Option<&str>,
     connector_type: Option<&str>,
     auth_method: Option<&str>,
@@ -655,8 +422,7 @@ pub async fn list_service_connector_resources_api_v1_service_connectors_resource
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_sort_by {
         req_builder = req_builder.query(&[("sort_by", &param_value.to_string())]);
@@ -671,19 +437,19 @@ pub async fn list_service_connector_resources_api_v1_service_connectors_resource
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -703,42 +469,9 @@ pub async fn list_service_connector_resources_api_v1_service_connectors_resource
     if let Some(ref param_value) = p_query_labels_str {
         req_builder = req_builder.query(&[("labels_str", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_request_body);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorResourcesModel&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorResourcesModel&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListServiceConnectorResourcesApiV1ServiceConnectorsResourcesGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// List resources that can be accessed by service connectors.  Args:     filter_model: The filter model to use when fetching service         connectors.     project_name_or_id: Optional name or ID of the project.     auth_context: Authentication context.  Returns:     The matching list of resources that available service     connectors have access to.
@@ -750,8 +483,8 @@ pub async fn list_service_connector_resources_api_v1_workspaces_project_name_or_
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
     user: Option<&str>,
     name: Option<&str>,
@@ -792,7 +525,7 @@ pub async fn list_service_connector_resources_api_v1_workspaces_project_name_or_
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/resources",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
@@ -809,19 +542,19 @@ pub async fn list_service_connector_resources_api_v1_workspaces_project_name_or_
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -841,43 +574,9 @@ pub async fn list_service_connector_resources_api_v1_workspaces_project_name_or_
     if let Some(ref param_value) = p_query_labels_str {
         req_builder = req_builder.query(&[("labels_str", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_request_body);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorResourcesModel&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorResourcesModel&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            ListServiceConnectorResourcesApiV1WorkspacesProjectNameOrIdResourcesGetError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a list of service connector types.  Args:     connector_type: Filter by connector type.     resource_type: Filter by resource type.     auth_method: Filter by auth method.  Returns:     List of service connector types.
@@ -907,41 +606,8 @@ pub async fn list_service_connector_types_api_v1_service_connector_types_get(
     if let Some(ref param_value) = p_query_auth_method {
         req_builder = req_builder.query(&[("auth_method", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorTypeModel&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::ServiceConnectorTypeModel&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListServiceConnectorTypesApiV1ServiceConnectorTypesGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a list of all service connectors.  Args:     connector_filter_model: Filter model used for pagination, sorting,         filtering     project_name_or_id: Optional name or ID of the project to filter by.     expand_secrets: Whether to expand secrets or not.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     Page with list of service connectors matching the filter criteria.
@@ -955,10 +621,10 @@ pub async fn list_service_connectors_api_v1_service_connectors_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
     name: Option<&str>,
     connector_type: Option<&str>,
     auth_method: Option<&str>,
@@ -1000,8 +666,7 @@ pub async fn list_service_connectors_api_v1_service_connectors_get(
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_expand_secrets {
         req_builder = req_builder.query(&[("expand_secrets", &param_value.to_string())]);
@@ -1022,19 +687,19 @@ pub async fn list_service_connectors_api_v1_service_connectors_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -1054,42 +719,9 @@ pub async fn list_service_connectors_api_v1_service_connectors_get(
     if let Some(ref param_value) = p_query_labels_str {
         req_builder = req_builder.query(&[("labels_str", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_request_body);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListServiceConnectorsApiV1ServiceConnectorsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a list of all service connectors.  Args:     connector_filter_model: Filter model used for pagination, sorting,         filtering     project_name_or_id: Optional name or ID of the project to filter by.     expand_secrets: Whether to expand secrets or not.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     Page with list of service connectors matching the filter criteria.
@@ -1103,8 +735,8 @@ pub async fn list_service_connectors_api_v1_workspaces_project_name_or_id_servic
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
     user: Option<&str>,
     name: Option<&str>,
@@ -1147,7 +779,7 @@ pub async fn list_service_connectors_api_v1_workspaces_project_name_or_id_servic
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/service_connectors",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
@@ -1170,19 +802,19 @@ pub async fn list_service_connectors_api_v1_workspaces_project_name_or_id_servic
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -1202,43 +834,9 @@ pub async fn list_service_connectors_api_v1_workspaces_project_name_or_id_servic
     if let Some(ref param_value) = p_query_labels_str {
         req_builder = req_builder.query(&[("labels_str", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_request_body);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            ListServiceConnectorsApiV1WorkspacesProjectNameOrIdServiceConnectorsGetError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates a service connector.  Args:     connector_id: ID of the service connector.     connector_update: Service connector to use to update.  Returns:     Updated service connector.
@@ -1261,42 +859,9 @@ pub async fn update_service_connector_api_v1_service_connectors_connector_id_put
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_connector_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateServiceConnectorApiV1ServiceConnectorsConnectorIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Verifies if a service connector instance has access to one or more resources.  This requires the service connector implementation to be installed on the ZenML server, otherwise a 501 Not Implemented error will be returned.  Args:     connector_id: The ID of the service connector to verify.     resource_type: The type of resource to verify access to.     resource_id: The ID of the resource to verify access to.     list_resources: If True, the list of all resources accessible         through the service connector and matching the supplied resource         type and ID are returned.  Returns:     The list of resources that the service connector has access to, scoped     to the supplied resource type and ID, if provided.
@@ -1332,42 +897,8 @@ pub async fn validate_and_verify_service_connector_api_v1_service_connectors_con
     if let Some(ref param_value) = p_query_list_resources {
         req_builder = req_builder.query(&[("list_resources", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResourcesModel`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResourcesModel`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            ValidateAndVerifyServiceConnectorApiV1ServiceConnectorsConnectorIdVerifyPutError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Verifies if a service connector configuration has access to resources.  This requires the service connector implementation to be installed on the ZenML server, otherwise a 501 Not Implemented error will be returned.  Args:     connector: The service connector configuration to verify.     list_resources: If True, the list of all resources accessible         through the service connector is returned.  Returns:     The list of resources that the service connector configuration has     access to.
@@ -1394,41 +925,7 @@ pub async fn validate_and_verify_service_connector_config_api_v1_service_connect
     if let Some(ref param_value) = p_query_list_resources {
         req_builder = req_builder.query(&[("list_resources", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_connector_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceConnectorResourcesModel`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceConnectorResourcesModel`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            ValidateAndVerifyServiceConnectorConfigApiV1ServiceConnectorsVerifyPostError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

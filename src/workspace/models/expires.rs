@@ -11,11 +11,14 @@
 use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Expires {}
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct Expires {
+    pub value: String,
+}
 
 impl Expires {
-    pub fn new() -> Expires {
-        Expires {}
+    pub fn new(value: String) -> Expires {
+        Expires { value }
     }
 }

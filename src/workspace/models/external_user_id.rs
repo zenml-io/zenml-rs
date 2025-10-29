@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ExternalUserId {}
+#[serde(transparent)]
+pub struct ExternalUserId {
+    pub value: String,
+}
 
 impl ExternalUserId {
-    pub fn new() -> ExternalUserId {
-        ExternalUserId {}
+    pub fn new(value: String) -> ExternalUserId {
+        ExternalUserId { value }
     }
 }

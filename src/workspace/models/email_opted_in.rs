@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct EmailOptedIn {}
+#[serde(transparent)]
+pub struct EmailOptedIn {
+    pub value: bool,
+}
 
 impl EmailOptedIn {
-    pub fn new() -> EmailOptedIn {
-        EmailOptedIn {}
+    pub fn new(value: bool) -> EmailOptedIn {
+        EmailOptedIn { value }
     }
 }

@@ -7,7 +7,7 @@ A client for interacting with the pro version of ZenML
 The following is an example of how to login and run a snapshot pipeline that has already been set up.
 
 ```rust
-use zenml_client::ZenMLProClient
+use zenml_client::ZenMLProClient;
 use std::env;
 
 #[tokio::main]

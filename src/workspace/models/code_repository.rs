@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct CodeRepository {}
+#[serde(transparent)]
+pub struct CodeRepository {
+    pub value: String,
+}
 
 impl CodeRepository {
-    pub fn new() -> CodeRepository {
-        CodeRepository {}
+    pub fn new(value: String) -> CodeRepository {
+        CodeRepository { value }
     }
 }

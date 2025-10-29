@@ -17,19 +17,19 @@ pub struct GcpSecretsStoreConfigurationInput {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Type>,
     #[serde(rename = "settings")]
-    pub settings: Box<models::Settings1>,
+    pub settings: Box<models::Settings>,
 }
 
 impl GcpSecretsStoreConfigurationInput {
     /// GCP secrets store configuration.
-    pub fn new(settings: models::Settings1) -> GcpSecretsStoreConfigurationInput {
+    pub fn new(settings: models::Settings) -> GcpSecretsStoreConfigurationInput {
         GcpSecretsStoreConfigurationInput {
             r#type: None,
             settings: Box::new(settings),
         }
     }
 }
-///
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "gcp")]

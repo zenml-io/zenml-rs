@@ -25,7 +25,7 @@ pub struct ZenMlServiceConfigurationCreate {
     #[serde(rename = "analytics_enabled", skip_serializing_if = "Option::is_none")]
     pub analytics_enabled: Option<bool>,
     #[serde(rename = "secrets_store", skip_serializing_if = "Option::is_none")]
-    pub secrets_store: Option<Box<models::SecretsStore1>>,
+    pub secrets_store: Option<Box<models::SecretsStore>>,
     #[serde(
         rename = "backup_secrets_store",
         default,

@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -104,45 +107,11 @@ pub async fn create_schedule_api_v1_schedules_post(
         .request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_schedule_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateScheduleApiV1SchedulesPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Creates a schedule.  Args:     schedule: Schedule to create.     project_name_or_id: Optional name or ID of the project.     auth_context: Authentication context.  Returns:     The created schedule.
@@ -161,48 +130,15 @@ pub async fn create_schedule_api_v1_workspaces_project_name_or_id_schedules_post
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/schedules",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_schedule_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateScheduleApiV1WorkspacesProjectNameOrIdSchedulesPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Deletes a specific schedule using its unique id.  Args:     schedule_id: ID of the schedule to delete.
@@ -218,45 +154,11 @@ pub async fn delete_schedule_api_v1_schedules_schedule_id_delete(
         configuration.base_path,
         schedule_id = crate::workspace::apis::urlencode(p_path_schedule_id)
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteScheduleApiV1SchedulesScheduleIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets a specific schedule using its unique id.  Args:     schedule_id: ID of the schedule to get.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     A specific schedule object.
@@ -279,41 +181,8 @@ pub async fn get_schedule_api_v1_schedules_schedule_id_get(
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetScheduleApiV1SchedulesScheduleIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets a list of schedules.  Args:     schedule_filter_model: Filter model used for pagination, sorting,         filtering     project_name_or_id: Optional name or ID of the project.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     List of schedule objects.
@@ -326,17 +195,17 @@ pub async fn list_schedules_api_v1_schedules_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
     project: Option<models::Project>,
-    pipeline_id: Option<models::PipelineId1>,
+    pipeline_id: Option<models::PipelineId>,
     orchestrator_id: Option<models::OrchestratorId>,
     active: Option<bool>,
     cron_expression: Option<&str>,
-    start_time: Option<models::StartTime1>,
-    end_time: Option<models::EndTime1>,
+    start_time: Option<models::StartTime>,
+    end_time: Option<models::EndTime>,
     interval_second: Option<f64>,
     catchup: Option<bool>,
     name: Option<&str>,
@@ -370,8 +239,7 @@ pub async fn list_schedules_api_v1_schedules_get(
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
@@ -389,29 +257,28 @@ pub async fn list_schedules_api_v1_schedules_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_project {
-        req_builder = req_builder.query(&[("project", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline_id {
-        req_builder = req_builder.query(&[("pipeline_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_orchestrator_id {
-        req_builder =
-            req_builder.query(&[("orchestrator_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("orchestrator_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_active {
         req_builder = req_builder.query(&[("active", &param_value.to_string())]);
@@ -420,10 +287,10 @@ pub async fn list_schedules_api_v1_schedules_get(
         req_builder = req_builder.query(&[("cron_expression", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_start_time {
-        req_builder = req_builder.query(&[("start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("start_time", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_end_time {
-        req_builder = req_builder.query(&[("end_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("end_time", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_interval_second {
         req_builder = req_builder.query(&[("interval_second", &param_value.to_string())]);
@@ -435,44 +302,10 @@ pub async fn list_schedules_api_v1_schedules_get(
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_run_once_start_time {
-        req_builder =
-            req_builder.query(&[("run_once_start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("run_once_start_time", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListSchedulesApiV1SchedulesGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Gets a list of schedules.  Args:     schedule_filter_model: Filter model used for pagination, sorting,         filtering     project_name_or_id: Optional name or ID of the project.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     List of schedule objects.
@@ -485,8 +318,8 @@ pub async fn list_schedules_api_v1_workspaces_project_name_or_id_schedules_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     scope_user: Option<&str>,
     user: Option<&str>,
     project: Option<&str>,
@@ -531,7 +364,7 @@ pub async fn list_schedules_api_v1_workspaces_project_name_or_id_schedules_get(
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/schedules",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
@@ -551,29 +384,28 @@ pub async fn list_schedules_api_v1_workspaces_project_name_or_id_schedules_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_scope_user {
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_project {
-        req_builder = req_builder.query(&[("project", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline_id {
-        req_builder = req_builder.query(&[("pipeline_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_orchestrator_id {
-        req_builder =
-            req_builder.query(&[("orchestrator_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("orchestrator_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_active {
         req_builder = req_builder.query(&[("active", &param_value.to_string())]);
@@ -582,10 +414,10 @@ pub async fn list_schedules_api_v1_workspaces_project_name_or_id_schedules_get(
         req_builder = req_builder.query(&[("cron_expression", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_start_time {
-        req_builder = req_builder.query(&[("start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("start_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_end_time {
-        req_builder = req_builder.query(&[("end_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("end_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_interval_second {
         req_builder = req_builder.query(&[("interval_second", &param_value.to_string())]);
@@ -597,44 +429,10 @@ pub async fn list_schedules_api_v1_workspaces_project_name_or_id_schedules_get(
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_run_once_start_time {
-        req_builder =
-            req_builder.query(&[("run_once_start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("run_once_start_time", param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListSchedulesApiV1WorkspacesProjectNameOrIdSchedulesGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates the attribute on a specific schedule using its unique id.  Args:     schedule_id: ID of the schedule to get.     schedule_update: the model containing the attributes to update.  Returns:     The updated schedule object.
@@ -654,40 +452,7 @@ pub async fn update_schedule_api_v1_schedules_schedule_id_put(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_schedule_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ScheduleResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ScheduleResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateScheduleApiV1SchedulesScheduleIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

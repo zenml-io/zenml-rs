@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct RefreshToken {}
+#[serde(transparent)]
+pub struct RefreshToken {
+    pub value: String,
+}
 
 impl RefreshToken {
-    pub fn new() -> RefreshToken {
-        RefreshToken {}
+    pub fn new(value: String) -> RefreshToken {
+        RefreshToken { value }
     }
 }

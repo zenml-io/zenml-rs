@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct FailedAuthAttempts {}
+#[serde(transparent)]
+pub struct FailedAuthAttempts {
+    pub value: u32,
+}
 
 impl FailedAuthAttempts {
-    pub fn new() -> FailedAuthAttempts {
-        FailedAuthAttempts {}
+    pub fn new(value: u32) -> FailedAuthAttempts {
+        FailedAuthAttempts { value }
     }
 }

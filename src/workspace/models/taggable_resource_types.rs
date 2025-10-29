@@ -28,7 +28,7 @@ pub enum TaggableResourceTypes {
     #[serde(rename = "pipeline_run")]
     PipelineRun,
     #[serde(rename = "run_template")]
-    RunTemplate,
+    RunTemplate, //left for backward compatibility
     #[serde(rename = "pipeline_snapshot")]
     PipelineSnapshot,
     #[serde(rename = "deployment")]

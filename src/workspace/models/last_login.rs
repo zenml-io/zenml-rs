@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct LastLogin {}
+#[serde(transparent)]
+pub struct LastLogin {
+    pub value: String,
+}
 
 impl LastLogin {
-    pub fn new() -> LastLogin {
-        LastLogin {}
+    pub fn new(value: String) -> LastLogin {
+        LastLogin { value }
     }
 }

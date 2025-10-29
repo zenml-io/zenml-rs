@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -145,42 +148,9 @@ pub async fn create_api_key_api_v1_service_accounts_service_account_id_api_keys_
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_api_key_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiKeyResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiKeyResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateApiKeyApiV1ServiceAccountsServiceAccountIdApiKeysPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Creates a service account.  Args:     service_account: Service account to create.  Returns:     The created service account.
@@ -197,42 +167,9 @@ pub async fn create_service_account_api_v1_service_accounts_post(
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_account_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceAccountResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceAccountResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<CreateServiceAccountApiV1ServiceAccountsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Deletes an API key.  Args:     service_account_id: ID of the service account to which the API key         belongs.     api_key_name_or_id: Name or ID of the API key to delete.
@@ -252,48 +189,13 @@ pub async fn delete_api_key_api_v1_service_accounts_service_account_id_api_keys_
         "{}/api/v1/service_accounts/{service_account_id}/api_keys/{api_key_name_or_id}",
         configuration.base_path,
         service_account_id = crate::workspace::apis::urlencode(p_path_service_account_id),
-        api_key_name_or_id = p_path_api_key_name_or_id.to_string()
+        api_key_name_or_id = p_path_api_key_name_or_id
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            DeleteApiKeyApiV1ServiceAccountsServiceAccountIdApiKeysApiKeyNameOrIdDeleteError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Delete a specific service account.  Args:     service_account_name_or_id: Name or ID of the service account.  Raises:     IllegalOperationError: If the service account was created via external         authentication.
@@ -310,48 +212,13 @@ pub async fn delete_service_account_api_v1_service_accounts_service_account_name
     let uri_str = format!(
         "{}/api/v1/service_accounts/{service_account_name_or_id}",
         configuration.base_path,
-        service_account_name_or_id = p_path_service_account_name_or_id.to_string()
+        service_account_name_or_id = p_path_service_account_name_or_id
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            DeleteServiceAccountApiV1ServiceAccountsServiceAccountNameOrIdDeleteError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Returns the requested API key.  Args:     service_account_id: ID of the service account to which the API key         belongs.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     api_key_name_or_id: Name or ID of the API key to return.  Returns:     The requested API key.
@@ -373,49 +240,15 @@ pub async fn get_api_key_api_v1_service_accounts_service_account_id_api_keys_api
         "{}/api/v1/service_accounts/{service_account_id}/api_keys/{api_key_name_or_id}",
         configuration.base_path,
         service_account_id = crate::workspace::apis::urlencode(p_path_service_account_id),
-        api_key_name_or_id = p_path_api_key_name_or_id.to_string()
+        api_key_name_or_id = p_path_api_key_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiKeyResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiKeyResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            GetApiKeyApiV1ServiceAccountsServiceAccountIdApiKeysApiKeyNameOrIdGetError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Returns a specific service account.  Args:     service_account_name_or_id: Name or ID of the service account.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     The service account matching the given name or ID.
@@ -434,48 +267,15 @@ pub async fn get_service_account_api_v1_service_accounts_service_account_name_or
     let uri_str = format!(
         "{}/api/v1/service_accounts/{service_account_name_or_id}",
         configuration.base_path,
-        service_account_name_or_id = p_path_service_account_name_or_id.to_string()
+        service_account_name_or_id = p_path_service_account_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceAccountResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceAccountResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetServiceAccountApiV1ServiceAccountsServiceAccountNameOrIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// List API keys associated with a service account.  Args:     service_account_id: ID of the service account to which the API keys         belong.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     filter_model: Filter model used for pagination, sorting,         filtering  Returns:     All API keys matching the filter and associated with the supplied     service account.
@@ -488,8 +288,8 @@ pub async fn list_api_keys_api_v1_service_accounts_service_account_id_api_keys_g
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     service_account: Option<&str>,
     name: Option<&str>,
     description: Option<&str>,
@@ -540,13 +340,13 @@ pub async fn list_api_keys_api_v1_service_accounts_service_account_id_api_keys_g
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_service_account {
         req_builder = req_builder.query(&[("service_account", &param_value.to_string())]);
@@ -558,49 +358,16 @@ pub async fn list_api_keys_api_v1_service_accounts_service_account_id_api_keys_g
         req_builder = req_builder.query(&[("description", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_active {
-        req_builder = req_builder.query(&[("active", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("active", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_last_login {
-        req_builder = req_builder.query(&[("last_login", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("last_login", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_last_rotated {
-        req_builder = req_builder.query(&[("last_rotated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("last_rotated", param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageApiKeyResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageApiKeyResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListApiKeysApiV1ServiceAccountsServiceAccountIdApiKeysGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Returns a list of service accounts.  Args:     filter_model: Model that takes care of filtering, sorting and         pagination.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     A list of service accounts matching the filter.
@@ -612,8 +379,8 @@ pub async fn list_service_accounts_api_v1_service_accounts_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     name: Option<&str>,
     description: Option<&str>,
     active: Option<models::Active>,
@@ -655,13 +422,13 @@ pub async fn list_service_accounts_api_v1_service_accounts_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -670,47 +437,13 @@ pub async fn list_service_accounts_api_v1_service_accounts_get(
         req_builder = req_builder.query(&[("description", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_active {
-        req_builder = req_builder.query(&[("active", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("active", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_external_user_id {
-        req_builder =
-            req_builder.query(&[("external_user_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("external_user_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageServiceAccountResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageServiceAccountResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListServiceAccountsApiV1ServiceAccountsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Rotate an API key.  Args:     service_account_id: ID of the service account to which the API key         belongs.     api_key_name_or_id: Name or ID of the API key to rotate.     rotate_request: API key rotation request.  Returns:     The updated API key.  Raises:     IllegalOperationError: If the service account was created via external         authentication.
@@ -732,47 +465,13 @@ pub async fn rotate_api_key_api_v1_service_accounts_service_account_id_api_keys_
         "{}/api/v1/service_accounts/{service_account_id}/api_keys/{api_key_name_or_id}/rotate",
         configuration.base_path,
         service_account_id = crate::workspace::apis::urlencode(p_path_service_account_id),
-        api_key_name_or_id = p_path_api_key_name_or_id.to_string()
+        api_key_name_or_id = p_path_api_key_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_api_key_rotate_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiKeyResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiKeyResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            RotateApiKeyApiV1ServiceAccountsServiceAccountIdApiKeysApiKeyNameOrIdRotatePutError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates an API key for a service account.  Args:     service_account_id: ID of the service account to which the API key         belongs.     api_key_name_or_id: Name or ID of the API key to update.     api_key_update: API key update.  Returns:     The updated API key.  Raises:     IllegalOperationError: If the service account was created via external         authentication.
@@ -794,47 +493,13 @@ pub async fn update_api_key_api_v1_service_accounts_service_account_id_api_keys_
         "{}/api/v1/service_accounts/{service_account_id}/api_keys/{api_key_name_or_id}",
         configuration.base_path,
         service_account_id = crate::workspace::apis::urlencode(p_path_service_account_id),
-        api_key_name_or_id = p_path_api_key_name_or_id.to_string()
+        api_key_name_or_id = p_path_api_key_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_api_key_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ApiKeyResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ApiKeyResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<
-            UpdateApiKeyApiV1ServiceAccountsServiceAccountIdApiKeysApiKeyNameOrIdPutError,
-        > = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates a specific service account.  Args:     service_account_name_or_id: Name or ID of the service account.     service_account_update: the service account to use for the update.  Returns:     The updated service account.  Raises:     IllegalOperationError: If the service account was created via external         authentication.
@@ -853,44 +518,11 @@ pub async fn update_service_account_api_v1_service_accounts_service_account_name
     let uri_str = format!(
         "{}/api/v1/service_accounts/{service_account_name_or_id}",
         configuration.base_path,
-        service_account_name_or_id = p_path_service_account_name_or_id.to_string()
+        service_account_name_or_id = p_path_service_account_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_service_account_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ServiceAccountResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ServiceAccountResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateServiceAccountApiV1ServiceAccountsServiceAccountNameOrIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

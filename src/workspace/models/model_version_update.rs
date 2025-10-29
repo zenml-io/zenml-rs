@@ -20,7 +20,7 @@ pub struct ModelVersionUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stage: Option<Option<Box<models::Stage2>>>,
+    pub stage: Option<Option<Box<models::Stage>>>,
     /// Whether existing model version in target stage should be silently archived or an error should be raised.
     #[serde(rename = "force", skip_serializing_if = "Option::is_none")]
     pub force: Option<bool>,

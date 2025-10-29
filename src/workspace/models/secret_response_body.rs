@@ -28,7 +28,7 @@ pub struct SecretResponseBody {
     #[serde(rename = "private", skip_serializing_if = "Option::is_none")]
     pub private: Option<bool>,
     #[serde(rename = "values", skip_serializing_if = "Option::is_none")]
-    pub values: Option<std::collections::HashMap<String, models::TheValuesStoredInThisSecretValue>>,
+    pub values: Option<std::collections::HashMap<String, Option<String>>>,
 }
 
 impl SecretResponseBody {

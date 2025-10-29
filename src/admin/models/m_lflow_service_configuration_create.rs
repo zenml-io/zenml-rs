@@ -22,7 +22,7 @@ pub struct MLflowServiceConfigurationCreate {
     )]
     pub version: Option<Option<String>>,
     #[serde(rename = "artifact_store", skip_serializing_if = "Option::is_none")]
-    pub artifact_store: Option<Box<models::ArtifactStore1>>,
+    pub artifact_store: Option<Box<models::ArtifactStore>>,
     #[serde(
         rename = "admin",
         default,

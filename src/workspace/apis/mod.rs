@@ -104,11 +104,11 @@ enum ContentType {
 impl From<&str> for ContentType {
     fn from(content_type: &str) -> Self {
         if content_type.starts_with("application") && content_type.contains("json") {
-            return Self::Json;
+            Self::Json
         } else if content_type.starts_with("text/plain") {
-            return Self::Text;
+            Self::Text
         } else {
-            return Self::Unsupported(content_type.to_string());
+            Self::Unsupported(content_type.to_string())
         }
     }
 }
@@ -134,7 +134,6 @@ pub mod pipelines_api;
 pub mod plugins_api;
 pub mod projects_api;
 pub mod run_metadata_api;
-pub mod run_templates_api;
 pub mod runs_api;
 pub mod schedules_api;
 pub mod secrets_api;

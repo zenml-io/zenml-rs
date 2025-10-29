@@ -78,7 +78,7 @@ pub struct Model {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<Option<Box<models::Version1>>>,
+    pub version: Option<Option<Box<models::Version>>>,
     #[serde(
         rename = "save_models_to_registry",
         skip_serializing_if = "Option::is_none"

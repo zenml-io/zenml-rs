@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct EventSourceId {}
+#[serde(transparent)]
+pub struct EventSourceId {
+    pub value: String,
+}
 
 impl EventSourceId {
-    pub fn new() -> EventSourceId {
-        EventSourceId {}
+    pub fn new(value: String) -> EventSourceId {
+        EventSourceId { value }
     }
 }

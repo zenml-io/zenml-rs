@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct TriggeredByStepRunId {}
+#[serde(transparent)]
+pub struct TriggeredByStepRunId {
+    pub value: String,
+}
 
 impl TriggeredByStepRunId {
-    pub fn new() -> TriggeredByStepRunId {
-        TriggeredByStepRunId {}
+    pub fn new(value: String) -> TriggeredByStepRunId {
+        TriggeredByStepRunId { value }
     }
 }

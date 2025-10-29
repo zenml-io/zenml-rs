@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct PipelineId {}
+#[serde(transparent)]
+pub struct PipelineId {
+    pub value: String,
+}
 
 impl PipelineId {
-    pub fn new() -> PipelineId {
-        PipelineId {}
+    pub fn new(value: String) -> PipelineId {
+        PipelineId { value }
     }
 }

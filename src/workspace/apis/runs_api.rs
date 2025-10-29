@@ -9,7 +9,10 @@
  */
 
 use super::{configuration, ContentType, Error};
-use crate::workspace::{apis::ResponseContent, models};
+use crate::workspace::{
+    apis::{utils::execute_request, ResponseContent},
+    models,
+};
 use reqwest;
 use serde::{de::Error as _, Deserialize, Serialize};
 
@@ -179,45 +182,11 @@ pub async fn delete_run_api_v1_runs_run_id_delete(
         configuration.base_path,
         run_id = crate::workspace::apis::urlencode(p_path_run_id)
     );
-    let mut req_builder = configuration
+    let req_builder = configuration
         .client
         .request(reqwest::Method::DELETE, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<DeleteRunApiV1RunsRunIdDeleteError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get or create a pipeline run.  Args:     pipeline_run: Pipeline run to create.     project_name_or_id: Optional name or ID of the project.  Returns:     The pipeline run and a boolean indicating whether the run was created     or not.
@@ -236,45 +205,11 @@ pub async fn get_or_create_pipeline_run_api_v1_runs_post(
         .request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_pipeline_run_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetOrCreatePipelineRunApiV1RunsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get or create a pipeline run.  Args:     pipeline_run: Pipeline run to create.     project_name_or_id: Optional name or ID of the project.  Returns:     The pipeline run and a boolean indicating whether the run was created     or not.
@@ -293,48 +228,15 @@ pub async fn get_or_create_pipeline_run_api_v1_workspaces_project_name_or_id_run
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/runs",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration
         .client
         .request(reqwest::Method::POST, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_pipeline_run_request);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;serde_json::Value&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetOrCreatePipelineRunApiV1WorkspacesProjectNameOrIdRunsPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get the pipeline configuration of a specific pipeline run using its ID.  Args:     run_id: ID of the pipeline run to get.  Returns:     The pipeline configuration of the pipeline run.
@@ -353,43 +255,9 @@ pub async fn get_pipeline_configuration_api_v1_runs_run_id_pipeline_configuratio
         configuration.base_path,
         run_id = crate::workspace::apis::urlencode(p_path_run_id)
     );
-    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+    let req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `std::collections::HashMap&lt;String, serde_json::Value&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `std::collections::HashMap&lt;String, serde_json::Value&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetPipelineConfigurationApiV1RunsRunIdPipelineConfigurationGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get a specific pipeline run using its ID.  Args:     run_id: ID of the pipeline run to get.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     refresh_status: Flag deciding whether we should try to refresh         the status of the pipeline run using its orchestrator.     include_python_packages: Flag deciding whether to include the         Python packages in the response.     include_full_metadata: Flag deciding whether to include the         full metadata in the response.  Returns:     The pipeline run.
@@ -427,40 +295,7 @@ pub async fn get_run_api_v1_runs_run_id_get(
     if let Some(ref param_value) = p_query_include_full_metadata {
         req_builder = req_builder.query(&[("include_full_metadata", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PipelineRunResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PipelineRunResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetRunApiV1RunsRunIdGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get the DAG of a specific pipeline run.  Args:     run_id: ID of the pipeline run for which to get the DAG.  Returns:     The DAG of the pipeline run.
@@ -476,43 +311,9 @@ pub async fn get_run_dag_api_v1_runs_run_id_dag_get(
         configuration.base_path,
         run_id = crate::workspace::apis::urlencode(p_path_run_id)
     );
-    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+    let req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PipelineRunDag`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PipelineRunDag`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetRunDagApiV1RunsRunIdDagGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get the status of a specific pipeline run.  Args:     run_id: ID of the pipeline run for which to get the status.  Returns:     The status of the pipeline run.
@@ -528,43 +329,9 @@ pub async fn get_run_status_api_v1_runs_run_id_status_get(
         configuration.base_path,
         run_id = crate::workspace::apis::urlencode(p_path_run_id)
     );
-    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+    let req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
-
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ExecutionStatus`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ExecutionStatus`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetRunStatusApiV1RunsRunIdStatusGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get all steps for a given pipeline run.  Args:     run_id: ID of the pipeline run.     step_run_filter_model: Filter model used for pagination, sorting,         filtering  Returns:     The steps for a given pipeline run.
@@ -576,8 +343,8 @@ pub async fn get_run_steps_api_v1_runs_run_id_steps_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     run_metadata: Option<Vec<String>>,
     scope_user: Option<&str>,
     user: Option<&str>,
@@ -641,26 +408,26 @@ pub async fn get_run_steps_api_v1_runs_run_id_steps_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_run_metadata {
         req_builder = match "multi" {
             "multi" => req_builder.query(
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| ("run_metadata".to_owned(), p.to_string()))
                     .collect::<Vec<(std::string::String, std::string::String)>>(),
             ),
             _ => req_builder.query(&[(
                 "run_metadata",
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| p.to_string())
                     .collect::<Vec<String>>()
                     .join(",")
@@ -672,10 +439,10 @@ pub async fn get_run_steps_api_v1_runs_run_id_steps_get(
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_project {
-        req_builder = req_builder.query(&[("project", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -690,67 +457,31 @@ pub async fn get_run_steps_api_v1_runs_run_id_steps_get(
         req_builder = req_builder.query(&[("status", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_start_time {
-        req_builder = req_builder.query(&[("start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("start_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_end_time {
-        req_builder = req_builder.query(&[("end_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("end_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline_run_id {
-        req_builder =
-            req_builder.query(&[("pipeline_run_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline_run_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_snapshot_id {
-        req_builder = req_builder.query(&[("snapshot_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("snapshot_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_original_step_run_id {
-        req_builder =
-            req_builder.query(&[("original_step_run_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("original_step_run_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model_version_id {
-        req_builder =
-            req_builder.query(&[("model_version_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model_version_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model {
-        req_builder = req_builder.query(&[("model", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_exclude_retried {
         req_builder = req_builder.query(&[("exclude_retried", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageStepRunResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageStepRunResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetRunStepsApiV1RunsRunIdStepsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get pipeline runs according to query filters.  Args:     runs_filter_model: Filter model used for pagination, sorting, filtering.     project_name_or_id: Optional name or ID of the project.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     include_full_metadata: Flag deciding whether to include the         full metadata in the response.  Returns:     The pipeline runs according to query filters.
@@ -764,40 +495,40 @@ pub async fn list_runs_api_v1_runs_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     run_metadata: Option<Vec<String>>,
     tag: Option<&str>,
     tags: Option<Vec<String>>,
     scope_user: Option<&str>,
-    user: Option<models::User1>,
+    user: Option<models::User>,
     project: Option<models::Project>,
     name: Option<&str>,
     orchestrator_run_id: Option<&str>,
-    pipeline_id: Option<models::PipelineId1>,
-    stack_id: Option<models::StackId1>,
-    schedule_id: Option<models::ScheduleId1>,
-    build_id: Option<models::BuildId1>,
-    snapshot_id: Option<models::SnapshotId1>,
-    code_repository_id: Option<models::CodeRepositoryId1>,
-    template_id: Option<models::TemplateId1>,
-    source_snapshot_id: Option<models::SourceSnapshotId1>,
-    model_version_id: Option<models::ModelVersionId1>,
-    linked_to_model_version_id: Option<models::LinkedToModelVersionId1>,
+    pipeline_id: Option<models::PipelineId>,
+    stack_id: Option<models::StackId>,
+    schedule_id: Option<models::ScheduleId>,
+    build_id: Option<models::BuildId>,
+    snapshot_id: Option<models::SnapshotId>,
+    code_repository_id: Option<models::CodeRepositoryId>,
+    template_id: Option<models::TemplateId>,
+    source_snapshot_id: Option<models::SourceSnapshotId>,
+    model_version_id: Option<models::ModelVersionId>,
+    linked_to_model_version_id: Option<models::LinkedToModelVersionId>,
     status: Option<&str>,
     in_progress: Option<bool>,
-    start_time: Option<models::StartTime1>,
-    end_time: Option<models::EndTime1>,
+    start_time: Option<models::StartTime>,
+    end_time: Option<models::EndTime>,
     unlisted: Option<bool>,
     pipeline_name: Option<&str>,
-    pipeline: Option<models::Pipeline1>,
-    stack: Option<models::Stack1>,
-    code_repository: Option<models::CodeRepository1>,
-    model: Option<models::Model2>,
-    stack_component: Option<models::StackComponent1>,
+    pipeline: Option<models::Pipeline>,
+    stack: Option<models::Stack>,
+    code_repository: Option<models::CodeRepository>,
+    model: Option<models::ModelId>,
+    stack_component: Option<models::StackComponent>,
     templatable: Option<bool>,
-    triggered_by_step_run_id: Option<models::TriggeredByStepRunId1>,
-    triggered_by_deployment_id: Option<models::TriggeredByDeploymentId1>,
+    triggered_by_step_run_id: Option<models::TriggeredByStepRunId>,
+    triggered_by_deployment_id: Option<models::TriggeredByDeploymentId>,
 ) -> Result<models::PagePipelineRunResponse, Error<ListRunsApiV1RunsGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_project_name_or_id = project_name_or_id;
@@ -847,8 +578,7 @@ pub async fn list_runs_api_v1_runs_get(
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_project_name_or_id {
-        req_builder =
-            req_builder.query(&[("project_name_or_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project_name_or_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
@@ -869,26 +599,26 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_run_metadata {
         req_builder = match "multi" {
             "multi" => req_builder.query(
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| ("run_metadata".to_owned(), p.to_string()))
                     .collect::<Vec<(std::string::String, std::string::String)>>(),
             ),
             _ => req_builder.query(&[(
                 "run_metadata",
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| p.to_string())
                     .collect::<Vec<String>>()
                     .join(",")
@@ -903,14 +633,14 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = match "multi" {
             "multi" => req_builder.query(
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| ("tags".to_owned(), p.to_string()))
                     .collect::<Vec<(std::string::String, std::string::String)>>(),
             ),
             _ => req_builder.query(&[(
                 "tags",
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| p.to_string())
                     .collect::<Vec<String>>()
                     .join(",")
@@ -922,10 +652,10 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_project {
-        req_builder = req_builder.query(&[("project", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -934,40 +664,35 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = req_builder.query(&[("orchestrator_run_id", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline_id {
-        req_builder = req_builder.query(&[("pipeline_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack_id {
-        req_builder = req_builder.query(&[("stack_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_schedule_id {
-        req_builder = req_builder.query(&[("schedule_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("schedule_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_build_id {
-        req_builder = req_builder.query(&[("build_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("build_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_snapshot_id {
-        req_builder = req_builder.query(&[("snapshot_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("snapshot_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_code_repository_id {
-        req_builder =
-            req_builder.query(&[("code_repository_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("code_repository_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_template_id {
-        req_builder = req_builder.query(&[("template_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("template_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_source_snapshot_id {
-        req_builder =
-            req_builder.query(&[("source_snapshot_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("source_snapshot_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model_version_id {
-        req_builder =
-            req_builder.query(&[("model_version_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model_version_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_linked_to_model_version_id {
-        req_builder = req_builder.query(&[(
-            "linked_to_model_version_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder =
+            req_builder.query(&[("linked_to_model_version_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_status {
         req_builder = req_builder.query(&[("status", &param_value.to_string())]);
@@ -976,10 +701,10 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = req_builder.query(&[("in_progress", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_start_time {
-        req_builder = req_builder.query(&[("start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("start_time", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_end_time {
-        req_builder = req_builder.query(&[("end_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("end_time", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_unlisted {
         req_builder = req_builder.query(&[("unlisted", &param_value.to_string())]);
@@ -988,71 +713,33 @@ pub async fn list_runs_api_v1_runs_get(
         req_builder = req_builder.query(&[("pipeline_name", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline {
-        req_builder = req_builder.query(&[("pipeline", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack {
-        req_builder = req_builder.query(&[("stack", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_code_repository {
-        req_builder =
-            req_builder.query(&[("code_repository", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("code_repository", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model {
-        req_builder = req_builder.query(&[("model", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack_component {
-        req_builder =
-            req_builder.query(&[("stack_component", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack_component", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_templatable {
         req_builder = req_builder.query(&[("templatable", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_triggered_by_step_run_id {
-        req_builder = req_builder.query(&[(
-            "triggered_by_step_run_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder =
+            req_builder.query(&[("triggered_by_step_run_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_triggered_by_deployment_id {
-        req_builder = req_builder.query(&[(
-            "triggered_by_deployment_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder =
+            req_builder.query(&[("triggered_by_deployment_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PagePipelineRunResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PagePipelineRunResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListRunsApiV1RunsGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get pipeline runs according to query filters.  Args:     runs_filter_model: Filter model used for pagination, sorting, filtering.     project_name_or_id: Optional name or ID of the project.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     include_full_metadata: Flag deciding whether to include the         full metadata in the response.  Returns:     The pipeline runs according to query filters.
@@ -1066,8 +753,8 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<&str>,
-    created: Option<&str>,
-    updated: Option<&str>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     run_metadata: Option<Vec<String>>,
     tag: Option<&str>,
     tags: Option<Vec<String>>,
@@ -1098,8 +785,8 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
     model: Option<&str>,
     stack_component: Option<&str>,
     templatable: Option<bool>,
-    triggered_by_step_run_id: Option<&str>,
-    triggered_by_deployment_id: Option<&str>,
+    triggered_by_step_run_id: Option<models::TriggeredByStepRunId>,
+    triggered_by_deployment_id: Option<models::TriggeredByDeploymentId>,
 ) -> Result<
     models::PagePipelineRunResponse,
     Error<ListRunsApiV1WorkspacesProjectNameOrIdRunsGetError>,
@@ -1151,7 +838,7 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
     let uri_str = format!(
         "{}/api/v1/workspaces/{project_name_or_id}/runs",
         configuration.base_path,
-        project_name_or_id = p_path_project_name_or_id.unwrap().to_string()
+        project_name_or_id = p_path_project_name_or_id.unwrap()
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
@@ -1174,26 +861,26 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_run_metadata {
         req_builder = match "multi" {
             "multi" => req_builder.query(
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| ("run_metadata".to_owned(), p.to_string()))
                     .collect::<Vec<(std::string::String, std::string::String)>>(),
             ),
             _ => req_builder.query(&[(
                 "run_metadata",
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| p.to_string())
                     .collect::<Vec<String>>()
                     .join(",")
@@ -1208,14 +895,14 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = match "multi" {
             "multi" => req_builder.query(
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| ("tags".to_owned(), p.to_string()))
                     .collect::<Vec<(std::string::String, std::string::String)>>(),
             ),
             _ => req_builder.query(&[(
                 "tags",
                 &param_value
-                    .into_iter()
+                    .iter()
                     .map(|p| p.to_string())
                     .collect::<Vec<String>>()
                     .join(",")
@@ -1227,10 +914,10 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = req_builder.query(&[("scope_user", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_user {
-        req_builder = req_builder.query(&[("user", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("user", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_project {
-        req_builder = req_builder.query(&[("project", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("project", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -1239,40 +926,34 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = req_builder.query(&[("orchestrator_run_id", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline_id {
-        req_builder = req_builder.query(&[("pipeline_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack_id {
-        req_builder = req_builder.query(&[("stack_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_schedule_id {
-        req_builder = req_builder.query(&[("schedule_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("schedule_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_build_id {
-        req_builder = req_builder.query(&[("build_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("build_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_snapshot_id {
-        req_builder = req_builder.query(&[("snapshot_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("snapshot_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_code_repository_id {
-        req_builder =
-            req_builder.query(&[("code_repository_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("code_repository_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_template_id {
-        req_builder = req_builder.query(&[("template_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("template_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_source_snapshot_id {
-        req_builder =
-            req_builder.query(&[("source_snapshot_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("source_snapshot_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model_version_id {
-        req_builder =
-            req_builder.query(&[("model_version_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model_version_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_linked_to_model_version_id {
-        req_builder = req_builder.query(&[(
-            "linked_to_model_version_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder = req_builder.query(&[("linked_to_model_version_id", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_status {
         req_builder = req_builder.query(&[("status", &param_value.to_string())]);
@@ -1281,10 +962,10 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = req_builder.query(&[("in_progress", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_start_time {
-        req_builder = req_builder.query(&[("start_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("start_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_end_time {
-        req_builder = req_builder.query(&[("end_time", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("end_time", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_unlisted {
         req_builder = req_builder.query(&[("unlisted", &param_value.to_string())]);
@@ -1293,72 +974,33 @@ pub async fn list_runs_api_v1_workspaces_project_name_or_id_runs_get(
         req_builder = req_builder.query(&[("pipeline_name", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_pipeline {
-        req_builder = req_builder.query(&[("pipeline", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("pipeline", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack {
-        req_builder = req_builder.query(&[("stack", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_code_repository {
-        req_builder =
-            req_builder.query(&[("code_repository", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("code_repository", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_model {
-        req_builder = req_builder.query(&[("model", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("model", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_stack_component {
-        req_builder =
-            req_builder.query(&[("stack_component", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("stack_component", param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_templatable {
         req_builder = req_builder.query(&[("templatable", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_triggered_by_step_run_id {
-        req_builder = req_builder.query(&[(
-            "triggered_by_step_run_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder =
+            req_builder.query(&[("triggered_by_step_run_id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_triggered_by_deployment_id {
-        req_builder = req_builder.query(&[(
-            "triggered_by_deployment_id",
-            &serde_json::to_string(param_value)?,
-        )]);
+        req_builder =
+            req_builder.query(&[("triggered_by_deployment_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PagePipelineRunResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PagePipelineRunResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListRunsApiV1WorkspacesProjectNameOrIdRunsGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Refreshes the status of a specific pipeline run.  Args:     run_id: ID of the pipeline run to refresh.     include_steps: Flag deciding whether we should also refresh         the status of individual steps.
@@ -1383,41 +1025,8 @@ pub async fn refresh_run_status_api_v1_runs_run_id_refresh_post(
     if let Some(ref param_value) = p_query_include_steps {
         req_builder = req_builder.query(&[("include_steps", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<RefreshRunStatusApiV1RunsRunIdRefreshPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Get log entries for efficient pagination.  This endpoint returns the log entries.  Args:     run_id: ID of the pipeline run.     source: Required source to get logs for.  Returns:     List of log entries.  Raises:     KeyError: If no logs are found for the specified source.
@@ -1436,42 +1045,9 @@ pub async fn run_logs_api_v1_runs_run_id_logs_get(
         run_id = crate::workspace::apis::urlencode(p_path_run_id)
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
-
     req_builder = req_builder.query(&[("source", &p_query_source.to_string())]);
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `Vec&lt;models::LogEntry&gt;`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `Vec&lt;models::LogEntry&gt;`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<RunLogsApiV1RunsRunIdLogsGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Stops a specific pipeline run.  Args:     run_id: ID of the pipeline run to stop.     graceful: If True, allows for graceful shutdown where possible.         If False, forces immediate termination. Default is False.
@@ -1496,41 +1072,8 @@ pub async fn stop_run_api_v1_runs_run_id_stop_post(
     if let Some(ref param_value) = p_query_graceful {
         req_builder = req_builder.query(&[("graceful", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<StopRunApiV1RunsRunIdStopPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates a run.  Args:     run_id: ID of the run.     run_model: Run model to use for the update.  Returns:     The updated run model.
@@ -1550,39 +1093,7 @@ pub async fn update_run_api_v1_runs_run_id_put(
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_pipeline_run_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PipelineRunResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PipelineRunResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateRunApiV1RunsRunIdPutError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

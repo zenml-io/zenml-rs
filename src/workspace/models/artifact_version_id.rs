@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ArtifactVersionId {}
+#[serde(transparent)]
+pub struct ArtifactVersionId {
+    pub value: String,
+}
 
 impl ArtifactVersionId {
-    pub fn new() -> ArtifactVersionId {
-        ArtifactVersionId {}
+    pub fn new(value: String) -> ArtifactVersionId {
+        ArtifactVersionId { value }
     }
 }

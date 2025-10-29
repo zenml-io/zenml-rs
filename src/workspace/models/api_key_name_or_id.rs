@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ApiKeyNameOrId {}
+#[serde(transparent)]
+pub struct ApiKeyNameOrId {
+    pub value: String,
+}
 
 impl ApiKeyNameOrId {
-    pub fn new() -> ApiKeyNameOrId {
-        ApiKeyNameOrId {}
+    pub fn new(value: String) -> ApiKeyNameOrId {
+        ApiKeyNameOrId { value }
     }
 }

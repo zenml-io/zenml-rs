@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct OriginalStepRunId {}
+#[serde(transparent)]
+pub struct OriginalStepRunId {
+    pub value: String,
+}
 
 impl OriginalStepRunId {
-    pub fn new() -> OriginalStepRunId {
-        OriginalStepRunId {}
+    pub fn new(value: String) -> OriginalStepRunId {
+        OriginalStepRunId { value }
     }
 }

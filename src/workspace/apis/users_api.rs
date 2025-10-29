@@ -89,48 +89,15 @@ pub async fn get_user_api_v1_users_user_name_or_id_get(
     let uri_str = format!(
         "{}/api/v1/users/{user_name_or_id}",
         configuration.base_path,
-        user_name_or_id = p_path_user_name_or_id.to_string()
+        user_name_or_id = p_path_user_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_hydrate {
         req_builder = req_builder.query(&[("hydrate", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UserResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UserResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<GetUserApiV1UsersUserNameOrIdGetError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Returns a list of all users.  Args:     user_filter_model: Model that takes care of filtering, sorting and         pagination.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.     auth_context: Authentication context.  Returns:     A list of all users.
@@ -142,14 +109,14 @@ pub async fn list_users_api_v1_users_get(
     page: Option<i32>,
     size: Option<i32>,
     id: Option<models::Id>,
-    created: Option<models::Created1>,
-    updated: Option<models::Updated1>,
+    created: Option<models::Created>,
+    updated: Option<models::Updated>,
     name: Option<&str>,
     full_name: Option<&str>,
     email: Option<&str>,
-    active: Option<models::Active1>,
+    active: Option<models::Active>,
     email_opted_in: Option<models::EmailOptedIn>,
-    external_user_id: Option<models::ExternalUserId1>,
+    external_user_id: Option<models::ExternalUserId>,
 ) -> Result<models::PageUserResponse, Error<ListUsersApiV1UsersGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_hydrate = hydrate;
@@ -186,13 +153,13 @@ pub async fn list_users_api_v1_users_get(
         req_builder = req_builder.query(&[("size", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_id {
-        req_builder = req_builder.query(&[("id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("id", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_created {
-        req_builder = req_builder.query(&[("created", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("created", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_updated {
-        req_builder = req_builder.query(&[("updated", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("updated", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_name {
         req_builder = req_builder.query(&[("name", &param_value.to_string())]);
@@ -204,50 +171,16 @@ pub async fn list_users_api_v1_users_get(
         req_builder = req_builder.query(&[("email", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_active {
-        req_builder = req_builder.query(&[("active", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("active", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_email_opted_in {
-        req_builder =
-            req_builder.query(&[("email_opted_in", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("email_opted_in", param_value.value.to_string())]);
     }
     if let Some(ref param_value) = p_query_external_user_id {
-        req_builder =
-            req_builder.query(&[("external_user_id", &serde_json::to_string(param_value)?)]);
+        req_builder = req_builder.query(&[("external_user_id", param_value.value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PageUserResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PageUserResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<ListUsersApiV1UsersGetError> = serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates a specific user.  Args:     user_name_or_id: Name or ID of the user.     user_update: the user to use for the update.     request: The request object.     auth_context: Authentication context.  Returns:     The updated user.  Raises:     IllegalOperationError: if the user tries change admin status,         while not an admin, if the user tries to change the password         of another user, or if the user tries to change their own         password without providing the old password or providing         an incorrect old password.
@@ -263,46 +196,13 @@ pub async fn update_user_api_v1_users_user_name_or_id_put(
     let uri_str = format!(
         "{}/api/v1/users/{user_name_or_id}",
         configuration.base_path,
-        user_name_or_id = p_path_user_name_or_id.to_string()
+        user_name_or_id = p_path_user_name_or_id
     );
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_user_update);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UserResponse`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UserResponse`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateUserApiV1UsersUserNameOrIdPutError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }
 
 /// Updates resource memberships of a user.  Args:     resource_type: Type of the resource for which to update the         membership.     resource_id: ID of the resource for which to update the membership.     actions: List of actions that the user should be able to perform on         the resource. If the user currently has permissions to perform         actions which are not passed in this list, the permissions will         be removed.     user_id: ID of the user for which to update the membership.     team_id: ID of the team for which to update the membership.     auth_context: Authentication context.  Raises:     ValueError: If a user tries to update their own membership.     KeyError: If no resource with the given type and ID exists.
@@ -340,40 +240,7 @@ pub async fn update_user_resource_membership_api_v1_users_resource_membership_po
     if let Some(ref param_value) = p_query_team_id {
         req_builder = req_builder.query(&[("team_id", &param_value.to_string())]);
     }
-    if let Some(ref user_agent) = configuration.user_agent {
-        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
-    }
-    if let Some(ref token) = configuration.oauth_access_token {
-        req_builder = req_builder.bearer_auth(token.to_owned());
-    };
     req_builder = req_builder.json(&p_body_request_body);
 
-    let req = req_builder.build()?;
-    let resp = configuration.client.execute(req).await?;
-
-    let status = resp.status();
-    let content_type = resp
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("application/octet-stream");
-    let content_type = super::ContentType::from(content_type);
-
-    if !status.is_client_error() && !status.is_server_error() {
-        let content = resp.text().await?;
-        match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
-            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
-        }
-    } else {
-        let content = resp.text().await?;
-        let entity: Option<UpdateUserResourceMembershipApiV1UsersResourceMembershipPostError> =
-            serde_json::from_str(&content).ok();
-        Err(Error::ResponseError(ResponseContent {
-            status,
-            content,
-            entity,
-        }))
-    }
+    execute_request(configuration, req_builder).await
 }

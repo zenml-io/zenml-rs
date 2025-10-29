@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct TrustedDevice {}
+#[serde(transparent)]
+pub struct TrustedDevice {
+    pub value: bool,
+}
 
 impl TrustedDevice {
-    pub fn new() -> TrustedDevice {
-        TrustedDevice {}
+    pub fn new(value: bool) -> TrustedDevice {
+        TrustedDevice { value }
     }
 }

@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 /// Settings1 : The authentication configuration to use for the secrets store.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "auth_method")]
-pub enum Settings1 {
+pub enum SettingsGcp {
     #[serde(rename = "service-account")]
     ServiceAccount(Box<models::GcpServiceAccountAuthSettings>),
     #[serde(rename = "external-account")]
     ExternalAccount(Box<models::GcpExternalAccountAuthSettings>),
 }
 
-impl Default for Settings1 {
+impl Default for SettingsGcp {
     fn default() -> Self {
         Self::ServiceAccount(Default::default())
     }

@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Stack {}
+#[serde(transparent)]
+pub struct Stack {
+    pub value: String,
+}
 
 impl Stack {
-    pub fn new() -> Stack {
-        Stack {}
+    pub fn new(value: String) -> Stack {
+        Stack { value }
     }
 }
