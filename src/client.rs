@@ -6,6 +6,7 @@ use crate::workspace::{apis as workspace_apis, models as workspace_models};
 use crate::workspace_models::{ListModelsRequest, ListSecretsRequest, Pipeline, PipelineId};
 use thiserror::Error;
 
+#[derive(Debug, Clone)]
 pub struct ZenMLProClient {
     configuration: AdminConfiguration,
     api_key: String,
@@ -138,6 +139,7 @@ impl ZenMLProClient {
     }
 }
 
+#[derive(Debug, Clone)]
 pub struct ZenMLWorkspaceClient {
     configuration: WorkspaceConfiguration,
     workspace_id: String,
