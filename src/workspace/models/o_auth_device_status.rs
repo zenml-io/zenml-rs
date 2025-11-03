@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// OAuthDeviceStatus : The OAuth device status.
 /// The OAuth device status.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum OAuthDeviceStatus {
     #[serde(rename = "pending")]
+    #[default]
     Pending,
     #[serde(rename = "verified")]
     Verified,
@@ -33,11 +36,5 @@ impl std::fmt::Display for OAuthDeviceStatus {
             Self::Active => write!(f, "active"),
             Self::Locked => write!(f, "locked"),
         }
-    }
-}
-
-impl Default for OAuthDeviceStatus {
-    fn default() -> OAuthDeviceStatus {
-        Self::Pending
     }
 }

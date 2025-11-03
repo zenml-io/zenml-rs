@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// DeploymentStatus : Status of a deployment.
 /// Status of a deployment.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum DeploymentStatus {
     #[serde(rename = "unknown")]
+    #[default]
     Unknown,
     #[serde(rename = "pending")]
     Pending,
@@ -36,11 +39,5 @@ impl std::fmt::Display for DeploymentStatus {
             Self::Absent => write!(f, "absent"),
             Self::Error => write!(f, "error"),
         }
-    }
-}
-
-impl Default for DeploymentStatus {
-    fn default() -> DeploymentStatus {
-        Self::Unknown
     }
 }

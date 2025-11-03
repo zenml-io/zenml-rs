@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// MetadataResourceTypes : All possible resource types for adding metadata.
 /// All possible resource types for adding metadata.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum MetadataResourceTypes {
     #[serde(rename = "pipeline_run")]
+    #[default]
     PipelineRun,
     #[serde(rename = "step_run")]
     StepRun,
@@ -36,11 +39,5 @@ impl std::fmt::Display for MetadataResourceTypes {
             Self::ModelVersion => write!(f, "model_version"),
             Self::Schedule => write!(f, "schedule"),
         }
-    }
-}
-
-impl Default for MetadataResourceTypes {
-    fn default() -> MetadataResourceTypes {
-        Self::PipelineRun
     }
 }

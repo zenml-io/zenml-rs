@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// PluginType : All possible types of Plugins.
 /// All possible types of Plugins.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum PluginType {
     #[serde(rename = "event_source")]
+    #[default]
     EventSource,
     #[serde(rename = "action")]
     Action,
@@ -27,11 +30,5 @@ impl std::fmt::Display for PluginType {
             Self::EventSource => write!(f, "event_source"),
             Self::Action => write!(f, "action"),
         }
-    }
-}
-
-impl Default for PluginType {
-    fn default() -> PluginType {
-        Self::EventSource
     }
 }

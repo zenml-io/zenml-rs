@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// SecretsStoreType : Secrets Store Backend Types.
 /// Secrets Store Backend Types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum SecretsStoreType {
     #[serde(rename = "none")]
+    #[default]
     None,
     #[serde(rename = "sql")]
     Sql,
@@ -42,11 +45,5 @@ impl std::fmt::Display for SecretsStoreType {
             Self::Hashicorp => write!(f, "hashicorp"),
             Self::Custom => write!(f, "custom"),
         }
-    }
-}
-
-impl Default for SecretsStoreType {
-    fn default() -> SecretsStoreType {
-        Self::None
     }
 }

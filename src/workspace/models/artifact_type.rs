@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ArtifactType : All possible types an artifact can have.
 /// All possible types an artifact can have.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ArtifactType {
     #[serde(rename = "DataAnalysisArtifact")]
+    #[default]
     DataAnalysisArtifact,
     #[serde(rename = "DataArtifact")]
     DataArtifact,
@@ -42,11 +45,5 @@ impl std::fmt::Display for ArtifactType {
             Self::StatisticsArtifact => write!(f, "StatisticsArtifact"),
             Self::BaseArtifact => write!(f, "BaseArtifact"),
         }
-    }
-}
-
-impl Default for ArtifactType {
-    fn default() -> ArtifactType {
-        Self::DataAnalysisArtifact
     }
 }

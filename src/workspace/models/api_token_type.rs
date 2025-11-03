@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ApiTokenType : The API token type.
 /// The API token type.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ApiTokenType {
     #[serde(rename = "generic")]
+    #[default]
     Generic,
     #[serde(rename = "workload")]
     Workload,
@@ -27,11 +30,5 @@ impl std::fmt::Display for ApiTokenType {
             Self::Generic => write!(f, "generic"),
             Self::Workload => write!(f, "workload"),
         }
-    }
-}
-
-impl Default for ApiTokenType {
-    fn default() -> ApiTokenType {
-        Self::Generic
     }
 }

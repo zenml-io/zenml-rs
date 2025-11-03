@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// LogicalOperators : Logical Ops to use to combine filters on list methods.
 /// Logical Ops to use to combine filters on list methods.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum LogicalOperators {
     #[serde(rename = "or")]
+    #[default]
     Or,
     #[serde(rename = "and")]
     And,
@@ -27,11 +30,5 @@ impl std::fmt::Display for LogicalOperators {
             Self::Or => write!(f, "or"),
             Self::And => write!(f, "and"),
         }
-    }
-}
-
-impl Default for LogicalOperators {
-    fn default() -> LogicalOperators {
-        Self::Or
     }
 }

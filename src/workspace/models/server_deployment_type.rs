@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ServerDeploymentType : Enum for server deployment types.
 /// Enum for server deployment types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ServerDeploymentType {
     #[serde(rename = "local")]
+    #[default]
     Local,
     #[serde(rename = "docker")]
     Docker,
@@ -54,11 +57,5 @@ impl std::fmt::Display for ServerDeploymentType {
             Self::Sandbox => write!(f, "sandbox"),
             Self::Cloud => write!(f, "cloud"),
         }
-    }
-}
-
-impl Default for ServerDeploymentType {
-    fn default() -> ServerDeploymentType {
-        Self::Local
     }
 }

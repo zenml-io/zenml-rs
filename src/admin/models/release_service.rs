@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ReleaseService : Service types for releases.
 /// Service types for releases.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ReleaseService {
     #[serde(rename = "zenml")]
+    #[default]
     Zenml,
     #[serde(rename = "mlflow")]
     Mlflow,
@@ -27,11 +30,5 @@ impl std::fmt::Display for ReleaseService {
             Self::Zenml => write!(f, "zenml"),
             Self::Mlflow => write!(f, "mlflow"),
         }
-    }
-}
-
-impl Default for ReleaseService {
-    fn default() -> ReleaseService {
-        Self::Zenml
     }
 }

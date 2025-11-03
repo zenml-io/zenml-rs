@@ -46,14 +46,11 @@ impl AzureServicePrincipalAuthSettings {
         }
     }
 }
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum AuthMethod {
     #[serde(rename = "service-principal")]
+    #[default]
     ServicePrincipal,
-}
-
-impl Default for AuthMethod {
-    fn default() -> AuthMethod {
-        Self::ServicePrincipal
-    }
 }

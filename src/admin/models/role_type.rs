@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// RoleType : Enum that represents the type of a role.
 /// Enum that represents the type of a role.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum RoleType {
     #[serde(rename = "normal")]
+    #[default]
     Normal,
     #[serde(rename = "share")]
     Share,
@@ -27,11 +30,5 @@ impl std::fmt::Display for RoleType {
             Self::Normal => write!(f, "normal"),
             Self::Share => write!(f, "share"),
         }
-    }
-}
-
-impl Default for RoleType {
-    fn default() -> RoleType {
-        Self::Normal
     }
 }

@@ -12,10 +12,13 @@ use crate::workspace::models;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct ComponentRequestSecretsInner {}
+#[serde(transparent)]
+pub struct ComponentRequestSecretsInner {
+    pub value: String,
+}
 
 impl ComponentRequestSecretsInner {
-    pub fn new() -> ComponentRequestSecretsInner {
-        ComponentRequestSecretsInner {}
+    pub fn new(value: String) -> Self {
+        Self { value }
     }
 }

@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// StackDeploymentProvider : All possible stack deployment providers.
 /// All possible stack deployment providers.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum StackDeploymentProvider {
     #[serde(rename = "aws")]
+    #[default]
     Aws,
     #[serde(rename = "gcp")]
     Gcp,
@@ -30,11 +33,5 @@ impl std::fmt::Display for StackDeploymentProvider {
             Self::Gcp => write!(f, "gcp"),
             Self::Azure => write!(f, "azure"),
         }
-    }
-}
-
-impl Default for StackDeploymentProvider {
-    fn default() -> StackDeploymentProvider {
-        Self::Aws
     }
 }

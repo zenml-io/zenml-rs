@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// TaggableResourceTypes : All possible resource types for tagging.
 /// All possible resource types for tagging.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum TaggableResourceTypes {
     #[serde(rename = "artifact")]
+    #[default]
     Artifact,
     #[serde(rename = "artifact_version")]
     ArtifactVersion,
@@ -48,11 +51,5 @@ impl std::fmt::Display for TaggableResourceTypes {
             Self::PipelineSnapshot => write!(f, "pipeline_snapshot"),
             Self::Deployment => write!(f, "deployment"),
         }
-    }
-}
-
-impl Default for TaggableResourceTypes {
-    fn default() -> TaggableResourceTypes {
-        Self::Artifact
     }
 }

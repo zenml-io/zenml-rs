@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// CodespaceStatus : Enum for codespace statuses.
 /// Enum for codespace statuses.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum CodespaceStatus {
     #[serde(rename = "Initiated")]
+    #[default]
     Initiated,
     #[serde(rename = "Creating")]
     Creating,
@@ -39,11 +42,5 @@ impl std::fmt::Display for CodespaceStatus {
             Self::Failed => write!(f, "Failed"),
             Self::Deleting => write!(f, "Deleting"),
         }
-    }
-}
-
-impl Default for CodespaceStatus {
-    fn default() -> CodespaceStatus {
-        Self::Initiated
     }
 }

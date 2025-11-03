@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// PluginSubType : All possible types of Plugins.
 /// All possible types of Plugins.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum PluginSubType {
     #[serde(rename = "webhook")]
+    #[default]
     Webhook,
     #[serde(rename = "pipeline_run")]
     PipelineRun,
@@ -27,11 +30,5 @@ impl std::fmt::Display for PluginSubType {
             Self::Webhook => write!(f, "webhook"),
             Self::PipelineRun => write!(f, "pipeline_run"),
         }
-    }
-}
-
-impl Default for PluginSubType {
-    fn default() -> PluginSubType {
-        Self::Webhook
     }
 }

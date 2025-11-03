@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// StepRunInputArtifactType : All possible types of a step run input artifact.
 /// All possible types of a step run input artifact.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum StepRunInputArtifactType {
     #[serde(rename = "step_output")]
+    #[default]
     StepOutput,
     #[serde(rename = "manual")]
     Manual,
@@ -33,11 +36,5 @@ impl std::fmt::Display for StepRunInputArtifactType {
             Self::External => write!(f, "external"),
             Self::Lazy => write!(f, "lazy"),
         }
-    }
-}
-
-impl Default for StepRunInputArtifactType {
-    fn default() -> StepRunInputArtifactType {
-        Self::StepOutput
     }
 }

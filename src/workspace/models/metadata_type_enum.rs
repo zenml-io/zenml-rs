@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// MetadataTypeEnum : String Enum of all possible types that metadata can have.
 /// String Enum of all possible types that metadata can have.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum MetadataTypeEnum {
     #[serde(rename = "str")]
+    #[default]
     Str,
     #[serde(rename = "int")]
     Int,
@@ -57,11 +60,5 @@ impl std::fmt::Display for MetadataTypeEnum {
             Self::DType => write!(f, "DType"),
             Self::StorageSize => write!(f, "StorageSize"),
         }
-    }
-}
-
-impl Default for MetadataTypeEnum {
-    fn default() -> MetadataTypeEnum {
-        Self::Str
     }
 }

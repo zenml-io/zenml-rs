@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ScopeLevel : Scope levels.
 /// Scope levels.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ScopeLevel {
     #[serde(rename = "organization")]
+    #[default]
     Organization,
     #[serde(rename = "workspace")]
     Workspace,
@@ -30,11 +33,5 @@ impl std::fmt::Display for ScopeLevel {
             Self::Workspace => write!(f, "workspace"),
             Self::Project => write!(f, "project"),
         }
-    }
-}
-
-impl Default for ScopeLevel {
-    fn default() -> ScopeLevel {
-        Self::Organization
     }
 }

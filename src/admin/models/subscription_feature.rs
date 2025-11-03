@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// SubscriptionFeature : All explicit features of the Subscription.
 /// All explicit features of the Subscription.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum SubscriptionFeature {
     #[serde(rename = "user")]
+    #[default]
     User,
     #[serde(rename = "service_account")]
     ServiceAccount,
@@ -48,11 +51,5 @@ impl std::fmt::Display for SubscriptionFeature {
             Self::TemplateRun => write!(f, "template_run"),
             Self::ConcurrentRun => write!(f, "concurrent_run"),
         }
-    }
-}
-
-impl Default for SubscriptionFeature {
-    fn default() -> SubscriptionFeature {
-        Self::User
     }
 }

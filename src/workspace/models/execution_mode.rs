@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ExecutionMode : Enum that represents the execution mode of a pipeline run.
 /// Enum that represents the execution mode of a pipeline run.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ExecutionMode {
     #[serde(rename = "fail_fast")]
+    #[default]
     FailFast,
     #[serde(rename = "stop_on_failure")]
     StopOnFailure,
@@ -30,11 +33,5 @@ impl std::fmt::Display for ExecutionMode {
             Self::StopOnFailure => write!(f, "stop_on_failure"),
             Self::ContinueOnFailure => write!(f, "continue_on_failure"),
         }
-    }
-}
-
-impl Default for ExecutionMode {
-    fn default() -> ExecutionMode {
-        Self::FailFast
     }
 }

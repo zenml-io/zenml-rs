@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ModelStages : All possible stages of a Model Version.
 /// All possible stages of a Model Version.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ModelStages {
     #[serde(rename = "none")]
+    #[default]
     None,
     #[serde(rename = "staging")]
     Staging,
@@ -36,11 +39,5 @@ impl std::fmt::Display for ModelStages {
             Self::Archived => write!(f, "archived"),
             Self::Latest => write!(f, "latest"),
         }
-    }
-}
-
-impl Default for ModelStages {
-    fn default() -> ModelStages {
-        Self::None
     }
 }

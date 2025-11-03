@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// AuthScheme : The authentication scheme.
 /// The authentication scheme.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum AuthScheme {
     #[serde(rename = "NO_AUTH")]
+    #[default]
     NoAuth,
     #[serde(rename = "HTTP_BASIC")]
     HttpBasic,
@@ -33,11 +36,5 @@ impl std::fmt::Display for AuthScheme {
             Self::Oauth2PasswordBearer => write!(f, "OAUTH2_PASSWORD_BEARER"),
             Self::External => write!(f, "EXTERNAL"),
         }
-    }
-}
-
-impl Default for AuthScheme {
-    fn default() -> AuthScheme {
-        Self::NoAuth
     }
 }

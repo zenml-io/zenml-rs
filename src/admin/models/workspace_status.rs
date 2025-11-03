@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// WorkspaceStatus : Enum that represents the desired state or status of a workspace.  These values can be used in two places:  * in the `desired_state` field of a workspace object, to indicate the desired state of the workspace (with the exception of `PENDING` and `FAILED` which are not valid values for `desired_state`) * in the `status` field of a workspace object, to indicate the current state of the workspace
 /// Enum that represents the desired state or status of a workspace.  These values can be used in two places:  * in the `desired_state` field of a workspace object, to indicate the desired state of the workspace (with the exception of `PENDING` and `FAILED` which are not valid values for `desired_state`) * in the `status` field of a workspace object, to indicate the current state of the workspace
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum WorkspaceStatus {
     #[serde(rename = "not_initialized")]
+    #[default]
     NotInitialized,
     #[serde(rename = "pending")]
     Pending,
@@ -39,11 +42,5 @@ impl std::fmt::Display for WorkspaceStatus {
             Self::Deactivated => write!(f, "deactivated"),
             Self::Deleted => write!(f, "deleted"),
         }
-    }
-}
-
-impl Default for WorkspaceStatus {
-    fn default() -> WorkspaceStatus {
-        Self::NotInitialized
     }
 }

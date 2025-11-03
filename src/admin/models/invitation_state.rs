@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// InvitationState : All invitation states.
 /// All invitation states.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum InvitationState {
     #[serde(rename = "pending")]
+    #[default]
     Pending,
     #[serde(rename = "declined")]
     Declined,
@@ -30,11 +33,5 @@ impl std::fmt::Display for InvitationState {
             Self::Declined => write!(f, "declined"),
             Self::Expired => write!(f, "expired"),
         }
-    }
-}
-
-impl Default for InvitationState {
-    fn default() -> InvitationState {
-        Self::Pending
     }
 }

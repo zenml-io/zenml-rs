@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// WorkspaceStatusReason : Enum that represents the reason for the status of a workspace.  Sometimes, workspaces are put in a certain state because of a specific internal reason and not because the user explicitly requested it. This enum represents those reasons.
 /// Enum that represents the reason for the status of a workspace.  Sometimes, workspaces are put in a certain state because of a specific internal reason and not because the user explicitly requested it. This enum represents those reasons.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum WorkspaceStatusReason {
     #[serde(rename = "user_action")]
+    #[default]
     UserAction,
     #[serde(rename = "inactive")]
     Inactive,
@@ -30,11 +33,5 @@ impl std::fmt::Display for WorkspaceStatusReason {
             Self::Inactive => write!(f, "inactive"),
             Self::SubscriptionEnded => write!(f, "subscription_ended"),
         }
-    }
-}
-
-impl Default for WorkspaceStatusReason {
-    fn default() -> WorkspaceStatusReason {
-        Self::UserAction
     }
 }

@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// SourceType : Enum representing different types of sources.
 /// Enum representing different types of sources.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum SourceType {
     #[serde(rename = "user")]
+    #[default]
     User,
     #[serde(rename = "builtin")]
     Builtin,
@@ -42,11 +45,5 @@ impl std::fmt::Display for SourceType {
             Self::Notebook => write!(f, "notebook"),
             Self::Unknown => write!(f, "unknown"),
         }
-    }
-}
-
-impl Default for SourceType {
-    fn default() -> SourceType {
-        Self::User
     }
 }

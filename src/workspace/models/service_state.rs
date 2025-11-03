@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ServiceState : Possible states for the service and service endpoint.
 /// Possible states for the service and service endpoint.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ServiceState {
     #[serde(rename = "inactive")]
+    #[default]
     Inactive,
     #[serde(rename = "active")]
     Active,
@@ -39,11 +42,5 @@ impl std::fmt::Display for ServiceState {
             Self::Error => write!(f, "error"),
             Self::ScaledToZero => write!(f, "scaled_to_zero"),
         }
-    }
-}
-
-impl Default for ServiceState {
-    fn default() -> ServiceState {
-        Self::Inactive
     }
 }

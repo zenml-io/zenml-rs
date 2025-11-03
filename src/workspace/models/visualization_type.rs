@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// VisualizationType : All currently available visualization types.
 /// All currently available visualization types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum VisualizationType {
     #[serde(rename = "csv")]
+    #[default]
     Csv,
     #[serde(rename = "html")]
     Html,
@@ -36,11 +39,5 @@ impl std::fmt::Display for VisualizationType {
             Self::Markdown => write!(f, "markdown"),
             Self::Json => write!(f, "json"),
         }
-    }
-}
-
-impl Default for VisualizationType {
-    fn default() -> VisualizationType {
-        Self::Csv
     }
 }

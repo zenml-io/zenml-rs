@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ServiceTier : The service tiers.
 /// The service tiers.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ServiceTier {
     #[serde(rename = "basic")]
+    #[default]
     Basic,
     #[serde(rename = "high_availability")]
     HighAvailability,
@@ -30,11 +33,5 @@ impl std::fmt::Display for ServiceTier {
             Self::HighAvailability => write!(f, "high_availability"),
             Self::HighPerformance => write!(f, "high_performance"),
         }
-    }
-}
-
-impl Default for ServiceTier {
-    fn default() -> ServiceTier {
-        Self::Basic
     }
 }

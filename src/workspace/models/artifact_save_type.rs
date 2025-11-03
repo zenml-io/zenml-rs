@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ArtifactSaveType : All possible method types of how artifact versions can be saved.
 /// All possible method types of how artifact versions can be saved.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ArtifactSaveType {
     #[serde(rename = "step_output")]
+    #[default]
     StepOutput,
     #[serde(rename = "manual")]
     Manual,
@@ -33,11 +36,5 @@ impl std::fmt::Display for ArtifactSaveType {
             Self::Preexisting => write!(f, "preexisting"),
             Self::External => write!(f, "external"),
         }
-    }
-}
-
-impl Default for ArtifactSaveType {
-    fn default() -> ArtifactSaveType {
-        Self::StepOutput
     }
 }

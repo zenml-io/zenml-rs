@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// InfraProviderType : Enum for infrastructure provider type.
 /// Enum for infrastructure provider type.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum InfraProviderType {
     #[serde(rename = "argocd")]
+    #[default]
     Argocd,
 }
 
@@ -24,11 +27,5 @@ impl std::fmt::Display for InfraProviderType {
         match self {
             Self::Argocd => write!(f, "argocd"),
         }
-    }
-}
-
-impl Default for InfraProviderType {
-    fn default() -> InfraProviderType {
-        Self::Argocd
     }
 }

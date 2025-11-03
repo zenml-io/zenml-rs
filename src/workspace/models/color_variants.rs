@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ColorVariants : All possible color variants for frontend.
 /// All possible color variants for frontend.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ColorVariants {
     #[serde(rename = "grey")]
+    #[default]
     Grey,
     #[serde(rename = "purple")]
     Purple,
@@ -54,11 +57,5 @@ impl std::fmt::Display for ColorVariants {
             Self::Magenta => write!(f, "magenta"),
             Self::Blue => write!(f, "blue"),
         }
-    }
-}
-
-impl Default for ColorVariants {
-    fn default() -> ColorVariants {
-        Self::Grey
     }
 }

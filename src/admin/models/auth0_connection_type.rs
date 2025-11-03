@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// Auth0ConnectionType : Enum for Auth0 connection types.
 /// Enum for Auth0 connection types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum Auth0ConnectionType {
     #[serde(rename = "social")]
+    #[default]
     Social,
     #[serde(rename = "enterprise")]
     Enterprise,
@@ -30,11 +33,5 @@ impl std::fmt::Display for Auth0ConnectionType {
             Self::Enterprise => write!(f, "enterprise"),
             Self::Database => write!(f, "database"),
         }
-    }
-}
-
-impl Default for Auth0ConnectionType {
-    fn default() -> Auth0ConnectionType {
-        Self::Social
     }
 }

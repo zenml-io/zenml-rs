@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// StackComponentType : All possible types a `StackComponent` can have.
 /// All possible types a `StackComponent` can have.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum StackComponentType {
     #[serde(rename = "alerter")]
+    #[default]
     Alerter,
     #[serde(rename = "annotator")]
     Annotator,
@@ -60,11 +63,5 @@ impl std::fmt::Display for StackComponentType {
             Self::ModelRegistry => write!(f, "model_registry"),
             Self::Deployer => write!(f, "deployer"),
         }
-    }
-}
-
-impl Default for StackComponentType {
-    fn default() -> StackComponentType {
-        Self::Alerter
     }
 }

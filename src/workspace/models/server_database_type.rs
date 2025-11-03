@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ServerDatabaseType : Enum for server database types.
 /// Enum for server database types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ServerDatabaseType {
     #[serde(rename = "sqlite")]
+    #[default]
     Sqlite,
     #[serde(rename = "mysql")]
     Mysql,
@@ -30,11 +33,5 @@ impl std::fmt::Display for ServerDatabaseType {
             Self::Mysql => write!(f, "mysql"),
             Self::Other => write!(f, "other"),
         }
-    }
-}
-
-impl Default for ServerDatabaseType {
-    fn default() -> ServerDatabaseType {
-        Self::Sqlite
     }
 }

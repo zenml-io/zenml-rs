@@ -39,14 +39,11 @@ impl MLflowCloudArtifactStoreConfiguration {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum Type {
     #[serde(rename = "cloud")]
+    #[default]
     Cloud,
-}
-
-impl Default for Type {
-    fn default() -> Type {
-        Self::Cloud
-    }
 }

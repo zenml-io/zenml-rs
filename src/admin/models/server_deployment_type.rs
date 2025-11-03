@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ServerDeploymentType : The OAuth grant types.
 /// The OAuth grant types.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ServerDeploymentType {
     #[serde(rename = "saas")]
+    #[default]
     Saas,
     #[serde(rename = "on_prem")]
     OnPrem,
@@ -27,11 +30,5 @@ impl std::fmt::Display for ServerDeploymentType {
             Self::Saas => write!(f, "saas"),
             Self::OnPrem => write!(f, "on_prem"),
         }
-    }
-}
-
-impl Default for ServerDeploymentType {
-    fn default() -> ServerDeploymentType {
-        Self::Saas
     }
 }

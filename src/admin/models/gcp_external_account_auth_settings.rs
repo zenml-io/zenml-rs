@@ -43,14 +43,11 @@ impl GcpExternalAccountAuthSettings {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum AuthMethod {
     #[serde(rename = "external-account")]
+    #[default]
     ExternalAccount,
-}
-
-impl Default for AuthMethod {
-    fn default() -> AuthMethod {
-        Self::ExternalAccount
-    }
 }

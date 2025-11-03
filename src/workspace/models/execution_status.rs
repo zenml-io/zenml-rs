@@ -13,9 +13,12 @@ use serde::{Deserialize, Serialize};
 
 /// ExecutionStatus : Enum that represents the execution status of a step or pipeline run.
 /// Enum that represents the execution status of a step or pipeline run.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+#[derive(
+    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize, Default,
+)]
 pub enum ExecutionStatus {
     #[serde(rename = "initializing")]
+    #[default]
     Initializing,
     #[serde(rename = "provisioning")]
     Provisioning,
@@ -51,11 +54,5 @@ impl std::fmt::Display for ExecutionStatus {
             Self::Stopped => write!(f, "stopped"),
             Self::Stopping => write!(f, "stopping"),
         }
-    }
-}
-
-impl Default for ExecutionStatus {
-    fn default() -> ExecutionStatus {
-        Self::Initializing
     }
 }

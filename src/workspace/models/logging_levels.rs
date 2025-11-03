@@ -16,9 +16,20 @@ use serde_repr::{Deserialize_repr, Serialize_repr};
 /// Enum for logging levels.
 #[repr(i64)]
 #[derive(
-    Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize_repr, Deserialize_repr,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    PartialEq,
+    Ord,
+    PartialOrd,
+    Hash,
+    Serialize_repr,
+    Deserialize_repr,
+    Default,
 )]
 pub enum LoggingLevels {
+    #[default]
     Variant0 = 0,
     Variant40 = 40,
     Variant30 = 30,
@@ -43,10 +54,5 @@ impl std::fmt::Display for LoggingLevels {
                 Self::Variant50 => "50",
             }
         )
-    }
-}
-impl Default for LoggingLevels {
-    fn default() -> LoggingLevels {
-        Self::Variant0
     }
 }
