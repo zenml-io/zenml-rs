@@ -34,9 +34,7 @@ impl ZenMLProClient {
                 .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -53,9 +51,7 @@ impl ZenMLProClient {
                 .await;
                 match response {
                     Ok(response) => Ok(response),
-                    Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                        &error.to_string(),
-                    )?)),
+                    Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
                 }
             }
             None => Err(ZenMlClientError::Api(
@@ -87,9 +83,7 @@ impl ZenMLProClient {
                 }
                 Ok(())
             }
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -120,9 +114,7 @@ impl ZenMLProClient {
                     None => Err(ZenMlClientError::Api("Workspace ID not found".to_string())),
                 }
             }
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -160,9 +152,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
     pub async fn delete_secret(&self, secret_id: String) -> ZenMLClientResult<()> {
@@ -173,9 +163,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
     pub async fn get_secret(
@@ -191,9 +179,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
     pub async fn get_current_user(&self) -> ZenMLClientResult<workspace_models::UserResponse> {
@@ -203,9 +189,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -248,9 +232,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -267,9 +249,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -290,9 +270,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -304,9 +282,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -323,9 +299,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -342,9 +316,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -357,9 +329,7 @@ impl ZenMLWorkspaceClient {
                 .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -410,9 +380,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -431,9 +399,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -452,9 +418,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -472,9 +436,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -492,9 +454,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -516,9 +476,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -539,9 +497,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -553,9 +509,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -572,9 +526,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -593,9 +545,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -608,9 +558,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -628,9 +576,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -645,9 +591,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -680,9 +624,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -700,9 +642,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -721,9 +661,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -736,9 +674,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -756,9 +692,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -801,9 +735,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -821,9 +753,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -842,9 +772,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -860,9 +788,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -877,9 +803,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -896,9 +820,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -913,9 +835,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -932,9 +852,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -951,9 +869,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1023,9 +939,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1042,9 +956,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1061,9 +973,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1087,9 +997,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1106,9 +1014,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1120,9 +1026,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1139,9 +1043,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1158,9 +1060,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1177,9 +1077,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1231,9 +1129,7 @@ impl ZenMLWorkspaceClient {
             .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1250,9 +1146,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1271,9 +1165,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1318,9 +1210,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1337,9 +1227,7 @@ impl ZenMLWorkspaceClient {
                 .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1351,9 +1239,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(_) => Ok(()),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1370,9 +1256,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1413,9 +1297,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 
@@ -1432,9 +1314,7 @@ impl ZenMLWorkspaceClient {
         .await;
         match response {
             Ok(response) => Ok(response),
-            Err(error) => Err(ZenMlClientError::Api(serde_json::to_string(
-                &error.to_string(),
-            )?)),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
         }
     }
 }
