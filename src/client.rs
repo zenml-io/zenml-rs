@@ -219,7 +219,7 @@ impl ZenMLWorkspaceClient {
                 None,
                 None,
                 None,
-                None,
+                Some(true),
                 None,
                 None,
                 None,

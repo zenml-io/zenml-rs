@@ -108,7 +108,7 @@ pub struct PipelineRunConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub tags: Option<Option<Vec<models::DeploymentRequestTagsInner>>>,
+    pub tags: Option<Option<Vec<models::TagWrapper>>>,
     #[serde(
         rename = "extra",
         default,

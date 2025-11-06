@@ -710,6 +710,8 @@ pub mod tag_response_resources;
 pub use self::tag_response_resources::TagResponseResources;
 pub mod tag_update;
 pub use self::tag_update::TagUpdate;
+pub mod tag_wrapper;
+pub use self::tag_wrapper::TagWrapper;
 pub mod taggable_resource_types;
 pub use self::taggable_resource_types::TaggableResourceTypes;
 pub mod template_id;
