@@ -193,6 +193,21 @@ impl ZenMLWorkspaceClient {
         }
     }
 
+    pub async fn get_pipeline_run_status(
+        &self,
+        pipeline_run_id: &str,
+    ) -> ZenMLClientResult<workspace_models::ExecutionStatus> {
+        let response = workspace_apis::runs_api::get_run_status_api_v1_runs_run_id_status_get(
+            &self.configuration,
+            pipeline_run_id,
+        )
+        .await;
+        match response {
+            Ok(response) => Ok(response),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
+        }
+    }
+
     pub async fn get_server_info(&self) -> ZenMLClientResult<workspace_models::ServerModel> {
         _get_workspace_server_info(&self.configuration).await
     }
