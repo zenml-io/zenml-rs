@@ -234,7 +234,7 @@ pub async fn list_pipeline_snapshots_api_v1_pipeline_snapshots_get(
     project: Option<models::Project>,
     name: Option<&str>,
     named_only: Option<bool>,
-    pipeline: Option<models::Pipeline>,
+    pipeline: Option<models::PipelineId>,
     stack: Option<models::Stack>,
     build_id: Option<models::BuildId>,
     schedule_id: Option<models::ScheduleId>,

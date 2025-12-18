@@ -193,6 +193,23 @@ impl ZenMLWorkspaceClient {
         }
     }
 
+    pub async fn get_pipeline(
+        &self,
+        pipeline_id: &str,
+    ) -> ZenMLClientResult<workspace_models::PipelineResponse> {
+        let response =
+            workspace_apis::pipelines_api::get_pipeline_api_v1_pipelines_pipeline_id_get(
+                &self.configuration,
+                pipeline_id,
+                None,
+            )
+            .await;
+        match response {
+            Ok(response) => Ok(response),
+            Err(error) => Err(ZenMlClientError::Api(format!("{:?}", error))),
+        }
+    }
+
     pub async fn get_pipeline_run_status(
         &self,
         pipeline_run_id: &str,
@@ -212,9 +229,10 @@ impl ZenMLWorkspaceClient {
         _get_workspace_server_info(&self.configuration).await
     }
 
-    pub async fn list_snapshots_for_project(
+    pub async fn list_snapshots(
         &self,
         project_name_or_id: ProjectNameOrId,
+        pipeline_id: Option<PipelineId>,
     ) -> ZenMLClientResult<workspace_models::PagePipelineSnapshotResponse> {
         let response =
             workspace_apis::snapshots_api::list_pipeline_snapshots_api_v1_pipeline_snapshots_get(
@@ -235,7 +253,7 @@ impl ZenMLWorkspaceClient {
                 None,
                 None,
                 Some(true),
-                None,
+                pipeline_id,
                 None,
                 None,
                 None,
