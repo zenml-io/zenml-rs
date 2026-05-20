@@ -18,15 +18,20 @@ pub struct LogsResponseBody {
     pub created: String,
     #[serde(rename = "updated")]
     pub updated: String,
-    #[serde(rename = "uri")]
-    pub uri: String,
+    #[serde(rename = "uri", default, skip_serializing_if = "Option::is_none")]
+    pub uri: Option<String>,
     #[serde(rename = "source")]
     pub source: String,
 }
 
 impl LogsResponseBody {
     /// Response body for logs.
-    pub fn new(created: String, updated: String, uri: String, source: String) -> LogsResponseBody {
+    pub fn new(
+        created: String,
+        updated: String,
+        uri: Option<String>,
+        source: String,
+    ) -> LogsResponseBody {
         LogsResponseBody {
             created,
             updated,
