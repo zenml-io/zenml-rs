@@ -1,17 +1,29 @@
 use std::error;
 use std::fmt;
 
+// Some error fields are only ever read through the derived `Debug` output
+// that `client.rs` folds into `ZenMlClientError::Api`, which the dead-code
+// lint does not count as a use now that `apis` is crate-private.
 #[derive(Debug, Clone)]
 pub struct ResponseContent<T> {
     pub status: reqwest::StatusCode,
+    #[allow(dead_code)]
     pub content: String,
+    #[allow(dead_code)]
     pub entity: Option<T>,
+}
+
+#[derive(Debug)]
+pub struct SerdeError {
+    pub error: serde_json::Error,
+    #[allow(dead_code)]
+    pub raw_response: Option<String>,
 }
 
 #[derive(Debug)]
 pub enum Error<T> {
     Reqwest(reqwest::Error),
-    Serde(serde_json::Error),
+    Serde(SerdeError),
     Io(std::io::Error),
     ResponseError(ResponseContent<T>),
 }
@@ -20,12 +32,9 @@ impl<T> fmt::Display for Error<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let (module, e) = match self {
             Error::Reqwest(e) => ("reqwest", e.to_string()),
-            Error::Serde(e) => ("serde", e.to_string()),
+            Error::Serde(e) => ("serde", e.error.to_string()),
             Error::Io(e) => ("IO", e.to_string()),
-            Error::ResponseError(e) => (
-                "response",
-                format!("Status Code: {}, Content: {}", e.status, e.content),
-            ),
+            Error::ResponseError(e) => ("response", format!("status code {}", e.status)),
         };
         write!(f, "error in {}: {}", module, e)
     }
@@ -35,7 +44,7 @@ impl<T: fmt::Debug> error::Error for Error<T> {
     fn source(&self) -> Option<&(dyn error::Error + 'static)> {
         Some(match self {
             Error::Reqwest(e) => e,
-            Error::Serde(e) => e,
+            Error::Serde(e) => &e.error,
             Error::Io(e) => e,
             Error::ResponseError(_) => return None,
         })
@@ -50,7 +59,19 @@ impl<T> From<reqwest::Error> for Error<T> {
 
 impl<T> From<serde_json::Error> for Error<T> {
     fn from(e: serde_json::Error) -> Self {
-        Error::Serde(e)
+        Error::Serde(SerdeError {
+            error: e,
+            raw_response: None,
+        })
+    }
+}
+
+impl<T> From<(serde_json::Error, Option<String>)> for Error<T> {
+    fn from((e, content): (serde_json::Error, Option<String>)) -> Self {
+        Error::Serde(SerdeError {
+            error: e,
+            raw_response: content,
+        })
     }
 }
 
@@ -64,6 +85,8 @@ pub fn urlencode<T: AsRef<str>>(s: T) -> String {
     ::url::form_urlencoded::byte_serialize(s.as_ref().as_bytes()).collect()
 }
 
+// Upstream template helper; neither spec currently emits a deepObject param.
+#[allow(dead_code)]
 pub fn parse_deep_object(prefix: &str, value: &serde_json::Value) -> Vec<(String, String)> {
     if let serde_json::Value::Object(object) = value {
         let mut params = vec![];
@@ -128,7 +151,6 @@ pub mod release_api;
 pub mod roles_api;
 pub mod server_api;
 pub mod teams_api;
-pub mod tenants_api;
 pub mod users_api;
 pub mod workspaces_api;
 

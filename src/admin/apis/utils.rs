@@ -1,9 +1,6 @@
 use crate::admin::apis::Error as ApiError;
 use reqwest::RequestBuilder;
-use serde::{
-    de::{DeserializeOwned, Error},
-    Deserialize, Serialize,
-};
+use serde::de::{DeserializeOwned, Error};
 
 use crate::admin::apis::{configuration::Configuration, ContentType, ResponseContent};
 pub async fn execute_request<A: DeserializeOwned, E: DeserializeOwned>(
@@ -19,6 +16,7 @@ pub async fn execute_request<A: DeserializeOwned, E: DeserializeOwned>(
     };
 
     let req = req_builder.build()?;
+
     let resp = configuration.client.execute(req).await?;
 
     let status = resp.status();
@@ -32,9 +30,13 @@ pub async fn execute_request<A: DeserializeOwned, E: DeserializeOwned>(
     if !status.is_client_error() && !status.is_server_error() {
         let content = resp.text().await?;
         match content_type {
-            ContentType::Json => serde_json::from_str(&content).map_err(ApiError::from),
-            ContentType::Text => Err(ApiError::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::WorkspaceRead`"))),
-            ContentType::Unsupported(unknown_type) => Err(ApiError::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::WorkspaceRead`")))),
+            ContentType::Json => serde_json::from_str(&content).map_err(|e| ApiError::from((e, Some(content)))),
+            // Plain-text bodies (e.g. /health, /ready — the spec declares JSON
+            // but the server sends text/plain) deserialize via a JSON string
+            // value: succeeds when the expected model is `String`, and yields
+            // a type error naming the mismatch otherwise.
+            ContentType::Text => serde_json::from_value(serde_json::Value::String(content.clone())).map_err(|e| ApiError::from((e, Some(content)))),
+            ContentType::Unsupported(unknown_type) => Err(ApiError::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to the expected model")))),
         }
     } else {
         let content = resp.text().await?;

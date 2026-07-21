@@ -5,6 +5,6 @@ pub mod admin;
 pub mod client;
 pub mod workspace;
 
-pub use admin::models as admin_models;
+pub(crate) use admin::models as admin_models;
 pub use client::*;
-pub use workspace::models as workspace_models;
+pub(crate) use workspace::models as workspace_models;

@@ -1,16 +1,22 @@
 use std::error;
 use std::fmt;
 
+// Some error fields are only ever read through the derived `Debug` output
+// that `client.rs` folds into `ZenMlClientError::Api`, which the dead-code
+// lint does not count as a use now that `apis` is crate-private.
 #[derive(Debug, Clone)]
 pub struct ResponseContent<T> {
     pub status: reqwest::StatusCode,
+    #[allow(dead_code)]
     pub content: String,
+    #[allow(dead_code)]
     pub entity: Option<T>,
 }
 
 #[derive(Debug)]
 pub struct SerdeError {
     pub error: serde_json::Error,
+    #[allow(dead_code)]
     pub raw_response: Option<String>,
 }
 
@@ -79,6 +85,8 @@ pub fn urlencode<T: AsRef<str>>(s: T) -> String {
     ::url::form_urlencoded::byte_serialize(s.as_ref().as_bytes()).collect()
 }
 
+// Upstream template helper; neither spec currently emits a deepObject param.
+#[allow(dead_code)]
 pub fn parse_deep_object(prefix: &str, value: &serde_json::Value) -> Vec<(String, String)> {
     if let serde_json::Value::Object(object) = value {
         let mut params = vec![];
@@ -131,7 +139,6 @@ impl From<&str> for ContentType {
     }
 }
 
-pub mod actions_api;
 pub mod api_keys_api;
 pub mod artifact_versions_api;
 pub mod artifacts_api;
@@ -139,24 +146,27 @@ pub mod auth_api;
 pub mod authorized_devices_api;
 pub mod builds_api;
 pub mod code_repositories_api;
+pub mod curated_visualizations_api;
 pub mod default_api;
 pub mod deployments_api;
-pub mod event_sources_api;
 pub mod flavors_api;
+pub mod hook_invocations_api;
 pub mod logs_api;
 pub mod model_version_artifacts_api;
 pub mod model_version_pipeline_runs_api;
 pub mod model_versions_api;
 pub mod models_api;
 pub mod pipelines_api;
-pub mod plugins_api;
 pub mod projects_api;
+pub mod resource_pool_subject_policies_api;
+pub mod resource_pools_api;
+pub mod resource_requests_api;
 pub mod run_metadata_api;
+pub mod run_wait_conditions_api;
 pub mod runs_api;
 pub mod schedules_api;
 pub mod secrets_api;
 pub mod server_api;
-pub mod service_accounts_api;
 pub mod service_connectors_api;
 pub mod services_api;
 pub mod snapshots_api;
@@ -167,8 +177,6 @@ pub mod tag_resources_api;
 pub mod tags_api;
 pub mod triggers_api;
 pub mod users_api;
-pub mod webhook_api;
-pub mod workspaces_api;
 
 pub mod configuration;
 

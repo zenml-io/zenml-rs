@@ -1,0 +1,13 @@
+[package]
+name = "generator"
+version = "0.1.0"
+edition = "2021"
+description = "Generates the zenml_client sources (src/) from the OpenAPI specs"
+publish = false
+
+# Deliberately its own workspace root (not a member of the root crate's):
+# the generator must always build and run, even when the generated src/ tree
+# is broken or missing — cargo must never try to parse the root manifest.
+[workspace]
+
+[dependencies]

@@ -3,3 +3,6 @@
 Cargo.lock
 local/**
 local/**/*
+generator/target/
+generated/
+**/target/
