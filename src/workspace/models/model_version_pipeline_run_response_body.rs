@@ -19,7 +19,7 @@ pub struct ModelVersionPipelineRunResponseBody {
     #[serde(rename = "model_version")]
     pub model_version: uuid::Uuid,
     #[serde(rename = "pipeline_run")]
-    pub pipeline_run: Box<models::PipelineRunResponse>,
+    pub pipeline_run: models::PipelineRunResponse,
 }
 
 impl ModelVersionPipelineRunResponseBody {
@@ -34,7 +34,7 @@ impl ModelVersionPipelineRunResponseBody {
             created,
             updated,
             model_version,
-            pipeline_run: Box::new(pipeline_run),
+            pipeline_run,
         }
     }
 }

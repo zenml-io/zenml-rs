@@ -41,7 +41,7 @@ pub struct PlatformEventTriggerResponseBody {
     #[serde(rename = "flavor")]
     pub flavor: models::TriggerFlavor,
     #[serde(rename = "source_entity")]
-    pub source_entity: Box<models::SourceEntity>,
+    pub source_entity: models::SourceEntity,
     #[serde(rename = "target_events")]
     pub target_events: Vec<String>,
 }
@@ -70,7 +70,7 @@ impl PlatformEventTriggerResponseBody {
             project_id,
             is_archived,
             flavor,
-            source_entity: Box::new(source_entity),
+            source_entity,
             target_events,
         }
     }

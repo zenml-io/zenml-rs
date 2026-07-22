@@ -18,7 +18,7 @@ pub struct StepRunResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "log_collection",
         default,
@@ -32,7 +32,7 @@ pub struct StepRunResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model_version: Option<Option<Box<models::ModelVersionResponse>>>,
+    pub model_version: Option<Option<models::ModelVersionResponse>>,
     #[serde(rename = "inputs", skip_serializing_if = "Option::is_none")]
     pub inputs: Option<std::collections::HashMap<String, Vec<models::StepRunInputResponse>>>,
     #[serde(rename = "outputs", skip_serializing_if = "Option::is_none")]

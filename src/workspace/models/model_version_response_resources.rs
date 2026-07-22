@@ -18,10 +18,10 @@ pub struct ModelVersionResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     /// Services linked to the model version
     #[serde(rename = "services")]
-    pub services: Box<models::PageServiceResponse>,
+    pub services: models::PageServiceResponse,
     #[serde(rename = "tags", skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<models::TagResponse>>,
 }
@@ -31,7 +31,7 @@ impl ModelVersionResponseResources {
     pub fn new(services: models::PageServiceResponse) -> ModelVersionResponseResources {
         ModelVersionResponseResources {
             user: None,
-            services: Box::new(services),
+            services,
             tags: None,
         }
     }

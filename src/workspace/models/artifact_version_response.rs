@@ -18,14 +18,14 @@ pub struct ArtifactVersionResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ArtifactVersionResponseBody>>>,
+    pub body: Option<Option<models::ArtifactVersionResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::ArtifactVersionResponseMetadata>>>,
+    pub metadata: Option<Option<models::ArtifactVersionResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,

@@ -17,7 +17,7 @@ pub struct RunStatisticsGroup {
     pub group_keys: Option<std::collections::HashMap<String, models::GroupKeysValue>>,
     /// Metric values keyed by metric name. Null when the group has no rows contributing to the aggregate.
     #[serde(rename = "metrics", skip_serializing_if = "Option::is_none")]
-    pub metrics: Option<std::collections::HashMap<String, models::MetricsValue>>,
+    pub metrics: Option<std::collections::HashMap<String, f64>>,
     /// Distinct pipeline runs in this group.
     #[serde(rename = "run_count")]
     pub run_count: i32,

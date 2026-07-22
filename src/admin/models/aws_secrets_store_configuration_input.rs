@@ -15,7 +15,7 @@ pub struct AwsSecretsStoreConfigurationInput {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Type>,
     #[serde(rename = "settings")]
-    pub settings: Box<models::AwsSecretsStoreConfigurationInputSettings>,
+    pub settings: models::AwsSecretsStoreConfigurationInputSettings,
 }
 
 impl AwsSecretsStoreConfigurationInput {
@@ -25,7 +25,7 @@ impl AwsSecretsStoreConfigurationInput {
     ) -> AwsSecretsStoreConfigurationInput {
         AwsSecretsStoreConfigurationInput {
             r#type: None,
-            settings: Box::new(settings),
+            settings,
         }
     }
 }

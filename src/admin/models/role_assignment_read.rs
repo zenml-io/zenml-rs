@@ -18,23 +18,23 @@ pub struct RoleAssignmentRead {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserRead>>>,
+    pub user: Option<Option<models::UserRead>>,
     #[serde(
         rename = "team",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub team: Option<Option<Box<models::TeamRead>>>,
+    pub team: Option<Option<models::TeamRead>>,
     #[serde(
         rename = "invitation",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub invitation: Option<Option<Box<models::InvitationRead>>>,
+    pub invitation: Option<Option<models::InvitationRead>>,
     #[serde(rename = "role")]
-    pub role: Box<models::RoleRead>,
+    pub role: models::RoleRead,
     #[serde(rename = "organization_id")]
     pub organization_id: uuid::Uuid,
     #[serde(
@@ -60,7 +60,7 @@ impl RoleAssignmentRead {
             user: None,
             team: None,
             invitation: None,
-            role: Box::new(role),
+            role,
             organization_id,
             workspace_id: None,
             project_id: None,

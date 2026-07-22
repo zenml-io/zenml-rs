@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 pub struct DeployedStack {
     /// The stack that was deployed.
     #[serde(rename = "stack")]
-    pub stack: Box<models::StackResponse>,
+    pub stack: models::StackResponse,
     /// The service connector for the deployed stack.
     #[serde(
         rename = "service_connector",
@@ -22,14 +22,14 @@ pub struct DeployedStack {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub service_connector: Option<Option<Box<models::ServiceConnectorResponse>>>,
+    pub service_connector: Option<Option<models::ServiceConnectorResponse>>,
 }
 
 impl DeployedStack {
     /// Information about a deployed stack.
     pub fn new(stack: models::StackResponse) -> DeployedStack {
         DeployedStack {
-            stack: Box::new(stack),
+            stack,
             service_connector: None,
         }
     }

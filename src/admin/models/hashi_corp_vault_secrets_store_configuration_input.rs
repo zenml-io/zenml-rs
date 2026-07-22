@@ -15,7 +15,7 @@ pub struct HashiCorpVaultSecretsStoreConfigurationInput {
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<Type>,
     #[serde(rename = "settings")]
-    pub settings: Box<models::HashiCorpVaultSecretsStoreConfigurationInputSettings>,
+    pub settings: models::HashiCorpVaultSecretsStoreConfigurationInputSettings,
 }
 
 impl HashiCorpVaultSecretsStoreConfigurationInput {
@@ -25,7 +25,7 @@ impl HashiCorpVaultSecretsStoreConfigurationInput {
     ) -> HashiCorpVaultSecretsStoreConfigurationInput {
         HashiCorpVaultSecretsStoreConfigurationInput {
             r#type: None,
-            settings: Box::new(settings),
+            settings,
         }
     }
 }

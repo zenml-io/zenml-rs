@@ -29,7 +29,7 @@ pub struct PipelineSnapshotResponseMetadata {
     #[serde(rename = "run_name_template")]
     pub run_name_template: String,
     #[serde(rename = "pipeline_configuration")]
-    pub pipeline_configuration: Box<models::PipelineConfigurationOutput>,
+    pub pipeline_configuration: models::PipelineConfigurationOutput,
     #[serde(
         rename = "step_configurations",
         skip_serializing_if = "Option::is_none"
@@ -54,7 +54,7 @@ pub struct PipelineSnapshotResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_spec: Option<Option<Box<models::PipelineSpecOutput>>>,
+    pub pipeline_spec: Option<Option<models::PipelineSpecOutput>>,
     #[serde(
         rename = "code_path",
         default,
@@ -108,7 +108,7 @@ impl PipelineSnapshotResponseMetadata {
             description: None,
             source_code: None,
             run_name_template,
-            pipeline_configuration: Box::new(pipeline_configuration),
+            pipeline_configuration,
             step_configurations: None,
             client_environment: None,
             client_version,

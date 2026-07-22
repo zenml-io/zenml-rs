@@ -565,7 +565,7 @@ fn generate_raw(root: &Path, spec: &SpecConfig) -> Result<()> {
         .args(["-g", "rust", "-o"])
         .arg(&raw_dir)
         .arg(format!(
-            "--additional-properties=packageName={},library=reqwest,supportAsync=true",
+            "--additional-properties=packageName={},library=reqwest,supportAsync=true,avoidBoxedModels=true",
             spec.package_name
         ))
         .status()?;
@@ -675,10 +675,7 @@ fn postprocess_spec(
         }
         // The generator references this phantom model (from an untitled anyOf)
         // but never emits it.
-        text = text.replace(
-            "Box<models::AnyOfLessThanGreaterThan>",
-            "Box<serde_json::Value>",
-        );
+        text = replace_ident(&text, "models::AnyOfLessThanGreaterThan", "serde_json::Value");
         text = remove_duplicate_discriminants(&text);
         models_out.insert(file_name.clone(), text);
     }
@@ -765,6 +762,11 @@ fn postprocess_spec(
         "    {} discriminator enum copies deduped, {} orphaned copies dropped",
         hoisted, orphans
     );
+
+    // `avoidBoxedModels=true` strips every Box the raw generator would have
+    // emitted; re-box only the references that genuinely need one.
+    let boxed = box_recursive_models(&mut models_out);
+    println!("    {} cyclic model references re-boxed", boxed);
 
     let converted: BTreeSet<String> = to_convert
         .iter()
@@ -1323,6 +1325,95 @@ fn hoist_discriminator_enums(models_out: &mut BTreeMap<String, String>) -> (usiz
         hoisted += group.len();
     }
     (hoisted, orphans)
+}
+
+// ---------------------------------------------------------------------------
+// Recursive model boxing
+// ---------------------------------------------------------------------------
+
+/// With `avoidBoxedModels=true` the raw generator emits models without any
+/// `Box`, so a reference cycle in the spec (e.g. `DeploymentResponse` ↔
+/// `PipelineSnapshotResponse` via their `*Resources` wrappers) produces an
+/// infinite-size type. Rebuild the inline-containment graph — `Box`, `Vec`,
+/// and `HashMap` already give indirection; `Option` does not — and box every
+/// reference that sits on a cycle (each edge whose target can reach back to
+/// its source). Returns the number of references boxed.
+fn box_recursive_models(models_out: &mut BTreeMap<String, String>) -> usize {
+    // Type name -> file, for every primary model type.
+    let mut file_of: BTreeMap<String, String> = BTreeMap::new();
+    for (file, text) in models_out.iter() {
+        if let Some(name) = model_type_name(text) {
+            file_of.insert(name, file.clone());
+        }
+    }
+
+    // Inline (indirection-free) reference edges: type -> referenced types.
+    let inline_refs = |text: &str| -> BTreeSet<String> {
+        let mut refs = BTreeSet::new();
+        for line in text.lines() {
+            let mut rest = line;
+            let mut offset = 0;
+            while let Some(pos) = rest.find("models::") {
+                let start = offset + pos;
+                let ident: String = line[start + "models::".len()..]
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                    .collect();
+                // Anything already behind a heap wrapper on this line is fine.
+                let prefix = &line[..start];
+                let wrapped = prefix.contains("Box<")
+                    || prefix.contains("Vec<")
+                    || prefix.contains("HashMap<");
+                if !wrapped && file_of.contains_key(&ident) {
+                    refs.insert(ident);
+                }
+                offset = start + "models::".len();
+                rest = &line[offset..];
+            }
+        }
+        refs
+    };
+    let graph: BTreeMap<String, BTreeSet<String>> = file_of
+        .iter()
+        .map(|(name, file)| (name.clone(), inline_refs(&models_out[file])))
+        .collect();
+
+    // reaches(from, to) over the inline graph.
+    let reaches = |from: &str, to: &str| -> bool {
+        let mut stack = vec![from];
+        let mut seen: BTreeSet<&str> = BTreeSet::new();
+        while let Some(node) = stack.pop() {
+            if node == to {
+                return true;
+            }
+            if !seen.insert(node) {
+                continue;
+            }
+            if let Some(next) = graph.get(node) {
+                stack.extend(next.iter().map(String::as_str));
+            }
+        }
+        false
+    };
+
+    let mut boxed = 0;
+    for (name, refs) in &graph {
+        for target in refs {
+            if !reaches(target, name) {
+                continue;
+            }
+            let file = &file_of[name];
+            let text = models_out.get_mut(file).unwrap();
+            *text = replace_ident(
+                text,
+                &format!("models::{}", target),
+                &format!("Box<models::{}>", target),
+            );
+            println!("    boxing {} -> {}", name, target);
+            boxed += 1;
+        }
+    }
+    boxed
 }
 
 /// The generator emits numbered duplicates when the same inline schema title

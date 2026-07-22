@@ -18,7 +18,7 @@ pub struct ResourceRequestResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ResourceRequestResponseBody>>>,
+    pub body: Option<Option<models::ResourceRequestResponseBody>>,
     /// Response metadata for resource requests.
     #[serde(
         rename = "metadata",
@@ -33,7 +33,7 @@ pub struct ResourceRequestResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<models::ResourceRequestResponseResources>>,
+    pub resources: Option<Option<Box<models::ResourceRequestResponseResources>>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

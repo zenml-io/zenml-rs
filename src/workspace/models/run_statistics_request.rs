@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 pub struct RunStatisticsRequest {
     /// Pipeline run filter applied before aggregation.
     #[serde(rename = "filter")]
-    pub filter: Box<models::PipelineRunFilter>,
+    pub filter: models::PipelineRunFilter,
     /// Group-by dimensions. Empty list produces a single global aggregate row.
     #[serde(rename = "groupings", skip_serializing_if = "Option::is_none")]
     pub groupings: Option<Vec<models::GroupingsInner>>,
@@ -30,7 +30,7 @@ impl RunStatisticsRequest {
     /// Run statistics request.
     pub fn new(filter: models::PipelineRunFilter) -> RunStatisticsRequest {
         RunStatisticsRequest {
-            filter: Box::new(filter),
+            filter,
             groupings: None,
             metrics: None,
             max_groups: None,

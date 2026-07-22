@@ -27,7 +27,7 @@ pub struct WorkspaceStatusUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub zenml_service: Option<Option<Box<models::ZenMlServiceStatusUpdate>>>,
+    pub zenml_service: Option<Option<models::ZenMlServiceStatusUpdate>>,
 }
 
 impl WorkspaceStatusUpdate {

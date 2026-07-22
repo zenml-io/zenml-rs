@@ -14,16 +14,16 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "type")]
 pub enum ZenMlServiceConfigurationSecretsStore {
     #[serde(rename = "sql")]
-    Sql(Box<models::SqlSecretsStoreConfiguration>),
+    Sql(models::SqlSecretsStoreConfiguration),
     #[serde(rename = "AWSSecretsStoreConfiguration-Input")]
-    AwsSecretsStoreConfigurationInput(Box<models::AwsSecretsStoreConfigurationInput>),
+    AwsSecretsStoreConfigurationInput(models::AwsSecretsStoreConfigurationInput),
     #[serde(rename = "GCPSecretsStoreConfiguration-Input")]
-    GcpSecretsStoreConfigurationInput(Box<models::GcpSecretsStoreConfigurationInput>),
+    GcpSecretsStoreConfigurationInput(models::GcpSecretsStoreConfigurationInput),
     #[serde(rename = "AzureSecretsStoreConfiguration-Input")]
     AzureSecretsStoreConfigurationInput(models::AzureSecretsStoreConfigurationInput),
     #[serde(rename = "HashiCorpVaultSecretsStoreConfiguration-Input")]
     HashiCorpVaultSecretsStoreConfigurationInput(
-        Box<models::HashiCorpVaultSecretsStoreConfigurationInput>,
+        models::HashiCorpVaultSecretsStoreConfigurationInput,
     ),
 }
 

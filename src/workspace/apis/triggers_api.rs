@@ -303,12 +303,7 @@ pub async fn list_supported_events_api_v1_supported_events_get(
     configuration: &configuration::Configuration,
     source_type: models::ZenmlEnumsSourceType,
 ) -> Result<
-    Vec<
-        std::collections::HashMap<
-            String,
-            models::ListServiceConnectorsApiV1ServiceConnectorsGetRequestValue,
-        >,
-    >,
+    Vec<std::collections::HashMap<String, String>>,
     Error<ListSupportedEventsApiV1SupportedEventsGetError>,
 > {
     // add a prefix to parameters to efficiently prevent name collisions

@@ -18,7 +18,7 @@ pub struct TagResourceResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::TagResourceResponseBody>>>,
+    pub body: Option<Option<models::TagResourceResponseBody>>,
     /// Base metadata model.  Used as a base class for all metadata models associated with responses.
     #[serde(
         rename = "metadata",

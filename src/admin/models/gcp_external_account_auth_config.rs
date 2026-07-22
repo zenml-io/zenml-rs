@@ -16,7 +16,7 @@ pub struct GcpExternalAccountAuthConfig {
     #[serde(rename = "project_id")]
     pub project_id: String,
     #[serde(rename = "external_account_json")]
-    pub external_account_json: Box<models::ExternalAccountJson>,
+    pub external_account_json: models::ExternalAccountJson,
 }
 
 impl GcpExternalAccountAuthConfig {
@@ -27,7 +27,7 @@ impl GcpExternalAccountAuthConfig {
     ) -> GcpExternalAccountAuthConfig {
         GcpExternalAccountAuthConfig {
             project_id,
-            external_account_json: Box::new(external_account_json),
+            external_account_json,
         }
     }
 }

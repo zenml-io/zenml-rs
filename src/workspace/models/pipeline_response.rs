@@ -18,14 +18,14 @@ pub struct PipelineResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::PipelineResponseBody>>>,
+    pub body: Option<Option<models::PipelineResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::PipelineResponseMetadata>>>,
+    pub metadata: Option<Option<models::PipelineResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,

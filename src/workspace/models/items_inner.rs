@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ItemsInner {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
-    pub body: Option<Box<models::PlatformEventTriggerResponseBody>>,
+    pub body: Option<models::PlatformEventTriggerResponseBody>,
     /// Response metadata for triggers.
     #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
     pub metadata: Option<serde_json::Value>,

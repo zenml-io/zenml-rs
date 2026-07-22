@@ -24,7 +24,7 @@ pub struct PipelineSnapshotRequest {
     #[serde(rename = "run_name_template")]
     pub run_name_template: String,
     #[serde(rename = "pipeline_configuration")]
-    pub pipeline_configuration: Box<models::PipelineConfigurationInput>,
+    pub pipeline_configuration: models::PipelineConfigurationInput,
     #[serde(
         rename = "step_configurations",
         skip_serializing_if = "Option::is_none"
@@ -59,7 +59,7 @@ pub struct PipelineSnapshotRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_spec: Option<Option<Box<models::PipelineSpecInput>>>,
+    pub pipeline_spec: Option<Option<models::PipelineSpecInput>>,
     #[serde(rename = "is_dynamic", skip_serializing_if = "Option::is_none")]
     pub is_dynamic: Option<bool>,
     #[serde(
@@ -68,7 +68,7 @@ pub struct PipelineSnapshotRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub name: Option<Option<Box<models::TheNameOfTheSnapshot>>>,
+    pub name: Option<Option<models::TheNameOfTheSnapshot>>,
     #[serde(
         rename = "description",
         default,
@@ -121,7 +121,7 @@ pub struct PipelineSnapshotRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_reference: Option<Option<Box<models::CodeReferenceRequest>>>,
+    pub code_reference: Option<Option<models::CodeReferenceRequest>>,
     #[serde(
         rename = "code_path",
         default,
@@ -160,7 +160,7 @@ impl PipelineSnapshotRequest {
             user: None,
             project,
             run_name_template,
-            pipeline_configuration: Box::new(pipeline_configuration),
+            pipeline_configuration,
             step_configurations: None,
             client_environment: None,
             client_version: None,

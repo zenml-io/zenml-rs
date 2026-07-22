@@ -14,11 +14,11 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "auth_method")]
 pub enum HashiCorpVaultSecretsStoreConfigurationInputSettings {
     #[serde(rename = "token")]
-    Token(Box<models::HashiCorpVaultTokenAuthSettings>),
+    Token(models::HashiCorpVaultTokenAuthSettings),
     #[serde(rename = "aws")]
-    Aws(Box<models::HashiCorpVaultAwsAuthSettings>),
+    Aws(models::HashiCorpVaultAwsAuthSettings),
     #[serde(rename = "app_role")]
-    AppRole(Box<models::HashiCorpVaultAppRoleAuthSettings>),
+    AppRole(models::HashiCorpVaultAppRoleAuthSettings),
 }
 
 impl Default for HashiCorpVaultSecretsStoreConfigurationInputSettings {

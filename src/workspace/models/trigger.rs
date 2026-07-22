@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "type")]
 pub enum Trigger {
     #[serde(rename = "schedule")]
-    Schedule(Box<models::ScheduleTriggerRequest>),
+    Schedule(models::ScheduleTriggerRequest),
     #[serde(rename = "platform_event")]
-    PlatformEvent(Box<models::PlatformEventTriggerRequest>),
+    PlatformEvent(models::PlatformEventTriggerRequest),
 }
 
 impl Default for Trigger {

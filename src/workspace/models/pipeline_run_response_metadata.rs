@@ -15,7 +15,7 @@ pub struct PipelineRunResponseMetadata {
     #[serde(rename = "run_metadata", skip_serializing_if = "Option::is_none")]
     pub run_metadata: Option<std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "config")]
-    pub config: Box<models::PipelineConfigurationOutput>,
+    pub config: models::PipelineConfigurationOutput,
     #[serde(
         rename = "start_time",
         default,
@@ -68,7 +68,7 @@ pub struct PipelineRunResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_info: Option<Option<Box<models::PipelineRunTriggerInfo>>>,
+    pub trigger_info: Option<Option<models::PipelineRunTriggerInfo>>,
     #[serde(rename = "enable_heartbeat")]
     pub enable_heartbeat: bool,
     #[serde(
@@ -84,7 +84,7 @@ pub struct PipelineRunResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_execution_info: Option<Option<Box<models::TriggerExecutionInfo>>>,
+    pub trigger_execution_info: Option<Option<models::TriggerExecutionInfo>>,
 }
 
 impl PipelineRunResponseMetadata {
@@ -95,7 +95,7 @@ impl PipelineRunResponseMetadata {
     ) -> PipelineRunResponseMetadata {
         PipelineRunResponseMetadata {
             run_metadata: None,
-            config: Box::new(config),
+            config,
             start_time: None,
             end_time: None,
             client_environment: None,

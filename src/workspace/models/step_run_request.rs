@@ -90,7 +90,7 @@ pub struct StepRunRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub logs: Option<Option<Box<models::LogsAssociatedWithThisStepRun>>>,
+    pub logs: Option<Option<models::LogsAssociatedWithThisStepRun>>,
     #[serde(
         rename = "exception_info",
         default,
@@ -104,7 +104,7 @@ pub struct StepRunRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dynamic_config: Option<Option<Box<models::StepInput>>>,
+    pub dynamic_config: Option<Option<models::StepInput>>,
     #[serde(
         rename = "resource_requester",
         default,

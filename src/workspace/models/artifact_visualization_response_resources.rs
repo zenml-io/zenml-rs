@@ -19,7 +19,7 @@ pub struct ArtifactVisualizationResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub artifact_version: Option<Option<Box<models::ArtifactVersionResponse>>>,
+    pub artifact_version: Option<Option<models::ArtifactVersionResponse>>,
 }
 
 impl ArtifactVisualizationResponseResources {

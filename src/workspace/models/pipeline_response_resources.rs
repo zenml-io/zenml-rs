@@ -18,14 +18,14 @@ pub struct PipelineResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "latest_run_user",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub latest_run_user: Option<Option<Box<models::UserResponse>>>,
+    pub latest_run_user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "latest_run_id",
         default,

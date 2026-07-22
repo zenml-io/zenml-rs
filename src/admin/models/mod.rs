@@ -226,6 +226,8 @@ pub(crate) mod zen_ml_service_configuration_secrets_store;
 pub use self::zen_ml_service_configuration_secrets_store::ZenMlServiceConfigurationSecretsStore;
 pub(crate) mod zen_ml_service_configuration_update;
 pub use self::zen_ml_service_configuration_update::ZenMlServiceConfigurationUpdate;
+pub(crate) mod zen_ml_service_configuration_update_secrets_store;
+pub use self::zen_ml_service_configuration_update_secrets_store::ZenMlServiceConfigurationUpdateSecretsStore;
 pub(crate) mod zen_ml_service_create;
 pub use self::zen_ml_service_create::ZenMlServiceCreate;
 pub(crate) mod zen_ml_service_read;

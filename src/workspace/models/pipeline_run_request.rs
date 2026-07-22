@@ -66,7 +66,7 @@ pub struct PipelineRunRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_info: Option<Option<Box<models::PipelineRunTriggerInfo>>>,
+    pub trigger_info: Option<Option<models::PipelineRunTriggerInfo>>,
     #[serde(
         rename = "tags",
         default,
@@ -80,7 +80,7 @@ pub struct PipelineRunRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub logs: Option<Option<Box<models::LogsOfThePipelineRun>>>,
+    pub logs: Option<Option<models::LogsOfThePipelineRun>>,
     #[serde(
         rename = "exception_info",
         default,

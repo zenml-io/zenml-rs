@@ -16,7 +16,7 @@ pub struct AzureSecretsStoreConfigurationInput {
     pub r#type: Option<Type>,
     /// The authentication configuration to use for the secrets store.
     #[serde(rename = "settings")]
-    pub settings: Box<models::AzureServicePrincipalAuthSettings>,
+    pub settings: models::AzureServicePrincipalAuthSettings,
 }
 
 impl AzureSecretsStoreConfigurationInput {
@@ -26,7 +26,7 @@ impl AzureSecretsStoreConfigurationInput {
     ) -> AzureSecretsStoreConfigurationInput {
         AzureSecretsStoreConfigurationInput {
             r#type: None,
-            settings: Box::new(settings),
+            settings,
         }
     }
 }

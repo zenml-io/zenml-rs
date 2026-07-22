@@ -26,7 +26,7 @@ pub struct ServiceResponseBody {
     #[serde(rename = "project_id")]
     pub project_id: uuid::Uuid,
     #[serde(rename = "service_type")]
-    pub service_type: Box<models::ServiceType>,
+    pub service_type: models::ServiceType,
     #[serde(
         rename = "labels",
         default,
@@ -56,7 +56,7 @@ impl ServiceResponseBody {
             updated,
             user_id: None,
             project_id,
-            service_type: Box::new(service_type),
+            service_type,
             labels: None,
             state: None,
         }

@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StepRunResponseMetadata {
     #[serde(rename = "config")]
-    pub config: Box<models::StepConfigurationOutput>,
+    pub config: models::StepConfigurationOutput,
     #[serde(rename = "spec")]
-    pub spec: Box<models::StepSpecInput>,
+    pub spec: models::StepSpecInput,
     #[serde(
         rename = "cache_key",
         default,
@@ -84,8 +84,8 @@ impl StepRunResponseMetadata {
         pipeline_run_id: uuid::Uuid,
     ) -> StepRunResponseMetadata {
         StepRunResponseMetadata {
-            config: Box::new(config),
-            spec: Box::new(spec),
+            config,
+            spec,
             cache_key: None,
             cache_expires_at: None,
             code_hash: None,

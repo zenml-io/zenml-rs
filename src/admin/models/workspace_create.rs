@@ -84,7 +84,7 @@ pub struct WorkspaceCreate {
     pub enrollment_key: Option<Option<String>>,
     /// The ZenML service configuration. If not set, a default configuration is generated.
     #[serde(rename = "zenml_service", skip_serializing_if = "Option::is_none")]
-    pub zenml_service: Option<Box<models::ZenMlServiceCreate>>,
+    pub zenml_service: Option<models::ZenMlServiceCreate>,
 }
 
 impl WorkspaceCreate {

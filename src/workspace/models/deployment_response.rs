@@ -18,21 +18,21 @@ pub struct DeploymentResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::DeploymentResponseBody>>>,
+    pub body: Option<Option<models::DeploymentResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::DeploymentResponseMetadata>>>,
+    pub metadata: Option<Option<models::DeploymentResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<models::DeploymentResponseResources>>,
+    pub resources: Option<Option<Box<models::DeploymentResponseResources>>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

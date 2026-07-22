@@ -18,7 +18,7 @@ pub struct LogsResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
 }
 
 impl LogsResponseResources {

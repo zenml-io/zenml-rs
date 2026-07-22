@@ -18,14 +18,14 @@ pub struct TeamAssignmentRead {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserRead>>>,
+    pub user: Option<Option<models::UserRead>>,
     #[serde(
         rename = "invitation",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub invitation: Option<Option<Box<models::InvitationRead>>>,
+    pub invitation: Option<Option<models::InvitationRead>>,
 }
 
 impl TeamAssignmentRead {

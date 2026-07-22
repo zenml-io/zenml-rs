@@ -18,37 +18,37 @@ pub struct PipelineSnapshotResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(rename = "pipeline")]
-    pub pipeline: Box<models::PipelineResponse>,
+    pub pipeline: models::PipelineResponse,
     #[serde(
         rename = "stack",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack: Option<Option<Box<models::StackResponse>>>,
+    pub stack: Option<Option<models::StackResponse>>,
     #[serde(
         rename = "build",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub build: Option<Option<Box<models::PipelineBuildResponse>>>,
+    pub build: Option<Option<models::PipelineBuildResponse>>,
     #[serde(
         rename = "schedule",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule: Option<Option<Box<models::ScheduleResponse>>>,
+    pub schedule: Option<Option<models::ScheduleResponse>>,
     #[serde(
         rename = "code_reference",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_reference: Option<Option<Box<models::CodeReferenceResponse>>>,
+    pub code_reference: Option<Option<models::CodeReferenceResponse>>,
     #[serde(
         rename = "deployment",
         default,
@@ -78,7 +78,7 @@ pub struct PipelineSnapshotResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub latest_run_user: Option<Option<Box<models::UserResponse>>>,
+    pub latest_run_user: Option<Option<models::UserResponse>>,
     #[serde(rename = "visualizations", skip_serializing_if = "Option::is_none")]
     pub visualizations: Option<Vec<models::CuratedVisualizationResponse>>,
 }
@@ -88,7 +88,7 @@ impl PipelineSnapshotResponseResources {
     pub fn new(pipeline: models::PipelineResponse) -> PipelineSnapshotResponseResources {
         PipelineSnapshotResponseResources {
             user: None,
-            pipeline: Box::new(pipeline),
+            pipeline,
             stack: None,
             build: None,
             schedule: None,

@@ -19,7 +19,7 @@ pub struct ZenMlFeaturesConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedules: Option<Option<Box<models::ZenMlScheduleConfiguration>>>,
+    pub schedules: Option<Option<models::ZenMlScheduleConfiguration>>,
     /// The resource pool configuration.
     #[serde(
         rename = "resource_pools",
@@ -27,7 +27,7 @@ pub struct ZenMlFeaturesConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resource_pools: Option<Option<Box<models::ZenMlResourcePoolConfiguration>>>,
+    pub resource_pools: Option<Option<models::ZenMlResourcePoolConfiguration>>,
     /// The asynchronous snapshot execution configuration.
     #[serde(
         rename = "async_snapshot_execution",
@@ -35,8 +35,7 @@ pub struct ZenMlFeaturesConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub async_snapshot_execution:
-        Option<Option<Box<models::ZenMlAsyncSnapshotExecutionConfiguration>>>,
+    pub async_snapshot_execution: Option<Option<models::ZenMlAsyncSnapshotExecutionConfiguration>>,
 }
 
 impl ZenMlFeaturesConfiguration {

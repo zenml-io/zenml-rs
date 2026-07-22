@@ -18,21 +18,21 @@ pub struct ServiceResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "pipeline_run",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_run: Option<Option<Box<models::PipelineRunResponse>>>,
+    pub pipeline_run: Option<Option<models::PipelineRunResponse>>,
     #[serde(
         rename = "model_version",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model_version: Option<Option<Box<models::ModelVersionResponse>>>,
+    pub model_version: Option<Option<models::ModelVersionResponse>>,
 }
 
 impl ServiceResponseResources {

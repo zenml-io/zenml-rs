@@ -18,35 +18,35 @@ pub struct RunTemplateResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "source_snapshot",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub source_snapshot: Option<Option<Box<models::PipelineSnapshotResponse>>>,
+    pub source_snapshot: Option<Option<models::PipelineSnapshotResponse>>,
     #[serde(
         rename = "pipeline",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline: Option<Option<Box<models::PipelineResponse>>>,
+    pub pipeline: Option<Option<models::PipelineResponse>>,
     #[serde(
         rename = "build",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub build: Option<Option<Box<models::PipelineBuildResponse>>>,
+    pub build: Option<Option<models::PipelineBuildResponse>>,
     #[serde(
         rename = "code_reference",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_reference: Option<Option<Box<models::CodeReferenceResponse>>>,
+    pub code_reference: Option<Option<models::CodeReferenceResponse>>,
     #[serde(rename = "tags")]
     pub tags: Vec<models::TagResponse>,
     #[serde(

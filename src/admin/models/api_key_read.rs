@@ -30,7 +30,7 @@ pub struct ApiKeyRead {
     #[serde(rename = "is_active", skip_serializing_if = "Option::is_none")]
     pub is_active: Option<bool>,
     #[serde(rename = "account")]
-    pub account: Box<models::UserRead>,
+    pub account: models::UserRead,
     #[serde(
         rename = "description",
         default,
@@ -80,7 +80,7 @@ impl ApiKeyRead {
             name,
             key: None,
             is_active: None,
-            account: Box::new(account),
+            account,
             description: None,
             retain_period_minutes,
             last_login: None,

@@ -25,7 +25,7 @@ pub struct RunTemplateResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_spec: Option<Option<Box<models::PipelineSpecOutput>>>,
+    pub pipeline_spec: Option<Option<models::PipelineSpecOutput>>,
     #[serde(
         rename = "config_template",
         default,

@@ -30,35 +30,35 @@ pub struct PipelineRunFilter {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub id: Option<Option<Box<models::Id>>>,
+    pub id: Option<Option<models::Id>>,
     #[serde(
         rename = "created",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub created: Option<Option<Box<models::Created>>>,
+    pub created: Option<Option<models::Created>>,
     #[serde(
         rename = "updated",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub updated: Option<Option<Box<models::Updated>>>,
+    pub updated: Option<Option<models::Updated>>,
     #[serde(
         rename = "run_metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub run_metadata: Option<Option<Box<models::RunMetadata>>>,
+    pub run_metadata: Option<Option<models::RunMetadata>>,
     #[serde(
         rename = "tags",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub tags: Option<Option<Box<models::Tags>>>,
+    pub tags: Option<Option<models::Tags>>,
     /// The user to scope this query to.
     #[serde(
         rename = "scope_user",
@@ -73,112 +73,112 @@ pub struct PipelineRunFilter {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::User>>>,
+    pub user: Option<Option<models::User>>,
     #[serde(
         rename = "project",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub project: Option<Option<Box<models::Project>>>,
+    pub project: Option<Option<models::Project>>,
     #[serde(
         rename = "name",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub name: Option<Option<Box<models::Name>>>,
+    pub name: Option<Option<models::Name>>,
     #[serde(
         rename = "index",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub index: Option<Option<Box<models::Index>>>,
+    pub index: Option<Option<models::Index>>,
     #[serde(
         rename = "orchestrator_run_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub orchestrator_run_id: Option<Option<Box<models::OrchestratorRunId>>>,
+    pub orchestrator_run_id: Option<Option<models::OrchestratorRunId>>,
     #[serde(
         rename = "pipeline_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_id: Option<Option<Box<models::PipelineId>>>,
+    pub pipeline_id: Option<Option<models::PipelineId>>,
     #[serde(
         rename = "stack_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack_id: Option<Option<Box<models::StackId>>>,
+    pub stack_id: Option<Option<models::StackId>>,
     #[serde(
         rename = "schedule_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule_id: Option<Option<Box<models::ScheduleId>>>,
+    pub schedule_id: Option<Option<models::ScheduleId>>,
     #[serde(
         rename = "build_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub build_id: Option<Option<Box<models::BuildId>>>,
+    pub build_id: Option<Option<models::BuildId>>,
     #[serde(
         rename = "snapshot_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub snapshot_id: Option<Option<Box<models::SnapshotId>>>,
+    pub snapshot_id: Option<Option<models::SnapshotId>>,
     #[serde(
         rename = "code_repository_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_repository_id: Option<Option<Box<models::CodeRepositoryId>>>,
+    pub code_repository_id: Option<Option<models::CodeRepositoryId>>,
     #[serde(
         rename = "template_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub template_id: Option<Option<Box<models::TemplateId>>>,
+    pub template_id: Option<Option<models::TemplateId>>,
     #[serde(
         rename = "source_snapshot_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub source_snapshot_id: Option<Option<Box<models::SourceSnapshotId>>>,
+    pub source_snapshot_id: Option<Option<models::SourceSnapshotId>>,
     #[serde(
         rename = "model_version_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model_version_id: Option<Option<Box<models::ModelVersionId>>>,
+    pub model_version_id: Option<Option<models::ModelVersionId>>,
     #[serde(
         rename = "linked_to_model_version_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub linked_to_model_version_id: Option<Option<Box<models::LinkedToModelVersionId>>>,
+    pub linked_to_model_version_id: Option<Option<models::LinkedToModelVersionId>>,
     #[serde(
         rename = "status",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub status: Option<Option<Box<models::Status>>>,
+    pub status: Option<Option<models::Status>>,
     /// Whether the pipeline run is in progress.
     #[serde(
         rename = "in_progress",
@@ -193,56 +193,56 @@ pub struct PipelineRunFilter {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_time: Option<Option<Box<models::StartTime>>>,
+    pub start_time: Option<Option<models::StartTime>>,
     #[serde(
         rename = "end_time",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_time: Option<Option<Box<models::EndTime>>>,
+    pub end_time: Option<Option<models::EndTime>>,
     #[serde(
         rename = "pipeline_name",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_name: Option<Option<Box<models::PipelineName>>>,
+    pub pipeline_name: Option<Option<models::PipelineName>>,
     #[serde(
         rename = "pipeline",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline: Option<Option<Box<models::Pipeline>>>,
+    pub pipeline: Option<Option<models::Pipeline>>,
     #[serde(
         rename = "stack",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack: Option<Option<Box<models::Stack>>>,
+    pub stack: Option<Option<models::Stack>>,
     #[serde(
         rename = "code_repository",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_repository: Option<Option<Box<models::CodeRepository>>>,
+    pub code_repository: Option<Option<models::CodeRepository>>,
     #[serde(
         rename = "model",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::PipelineRunFilterModel>>>,
+    pub model: Option<Option<models::PipelineRunFilterModel>>,
     #[serde(
         rename = "stack_component",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack_component: Option<Option<Box<models::StackComponent>>>,
+    pub stack_component: Option<Option<models::StackComponent>>,
     /// Whether the run is templatable.
     #[serde(
         rename = "templatable",
@@ -257,28 +257,28 @@ pub struct PipelineRunFilter {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub triggered_by_step_run_id: Option<Option<Box<models::TriggeredByStepRunId>>>,
+    pub triggered_by_step_run_id: Option<Option<models::TriggeredByStepRunId>>,
     #[serde(
         rename = "triggered_by_deployment_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub triggered_by_deployment_id: Option<Option<Box<models::TriggeredByDeploymentId>>>,
+    pub triggered_by_deployment_id: Option<Option<models::TriggeredByDeploymentId>>,
     #[serde(
         rename = "trigger_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub trigger_id: Option<Option<Box<models::TriggerId>>>,
+    pub trigger_id: Option<Option<models::TriggerId>>,
     #[serde(
         rename = "parent_run_id",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub parent_run_id: Option<Option<Box<models::ParentRunId>>>,
+    pub parent_run_id: Option<Option<models::ParentRunId>>,
     /// Whether to include only root runs. Ignored if false.
     #[serde(
         rename = "root_runs_only",

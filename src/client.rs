@@ -2588,14 +2588,7 @@ impl ZenMLWorkspaceClient {
     pub async fn list_supported_events(
         &self,
         source_type: workspace_models::ZenmlEnumsSourceType,
-    ) -> ZenMLClientResult<
-        Vec<
-            std::collections::HashMap<
-                String,
-                workspace_models::ListServiceConnectorsApiV1ServiceConnectorsGetRequestValue,
-            >,
-        >,
-    > {
+    ) -> ZenMLClientResult<Vec<std::collections::HashMap<String, String>>> {
         workspace_apis::triggers_api::list_supported_events_api_v1_supported_events_get(
             &self.configuration,
             source_type,

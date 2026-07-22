@@ -24,7 +24,7 @@ pub struct ServiceRequest {
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "service_type")]
-    pub service_type: Box<models::ServiceType>,
+    pub service_type: models::ServiceType,
     /// The fully qualified class name of the service implementation.
     #[serde(
         rename = "service_source",
@@ -109,7 +109,7 @@ impl ServiceRequest {
             user: None,
             project,
             name,
-            service_type: Box::new(service_type),
+            service_type,
             service_source: None,
             admin_state: None,
             config,

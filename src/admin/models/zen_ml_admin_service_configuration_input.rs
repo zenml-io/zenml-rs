@@ -147,7 +147,7 @@ pub struct ZenMlAdminServiceConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub provider_config: Option<Option<Box<models::ZenMlAdminProviderConfig>>>,
+    pub provider_config: Option<Option<models::ZenMlAdminProviderConfig>>,
     /// The service tier to use for the ZenML server. If set, it takes precedence over the resources field.
     #[serde(
         rename = "service_tier",
@@ -163,7 +163,7 @@ pub struct ZenMlAdminServiceConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<Box<models::ZenMlServiceResources>>>,
+    pub resources: Option<Option<models::ZenMlServiceResources>>,
     /// The features configuration for the ZenML server.
     #[serde(
         rename = "features",
@@ -171,7 +171,7 @@ pub struct ZenMlAdminServiceConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub features: Option<Option<Box<models::ZenMlFeaturesConfiguration>>>,
+    pub features: Option<Option<models::ZenMlFeaturesConfiguration>>,
 }
 
 impl ZenMlAdminServiceConfigurationInput {

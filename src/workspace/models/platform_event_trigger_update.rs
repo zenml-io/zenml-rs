@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PlatformEventTriggerUpdate {
     #[serde(rename = "source_entity")]
-    pub source_entity: Box<models::SourceEntity>,
+    pub source_entity: models::SourceEntity,
     #[serde(rename = "target_events")]
     pub target_events: Vec<String>,
     /// The name of the trigger.
@@ -39,7 +39,7 @@ impl PlatformEventTriggerUpdate {
         name: String,
     ) -> PlatformEventTriggerUpdate {
         PlatformEventTriggerUpdate {
-            source_entity: Box::new(source_entity),
+            source_entity,
             target_events,
             name,
             active: None,

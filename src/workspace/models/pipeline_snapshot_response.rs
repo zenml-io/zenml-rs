@@ -18,21 +18,21 @@ pub struct PipelineSnapshotResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::PipelineSnapshotResponseBody>>>,
+    pub body: Option<Option<models::PipelineSnapshotResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::PipelineSnapshotResponseMetadata>>>,
+    pub metadata: Option<Option<models::PipelineSnapshotResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<models::PipelineSnapshotResponseResources>>,
+    pub resources: Option<Option<Box<models::PipelineSnapshotResponseResources>>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

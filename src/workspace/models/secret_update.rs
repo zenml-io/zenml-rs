@@ -32,8 +32,7 @@ pub struct SecretUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub values:
-        Option<Option<std::collections::HashMap<String, models::TheValuesStoredInThisSecretValue>>>,
+    pub values: Option<Option<std::collections::HashMap<String, String>>>,
 }
 
 impl SecretUpdate {

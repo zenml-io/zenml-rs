@@ -14,11 +14,11 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "auth_method")]
 pub enum AwsSecretsStoreConfigurationInputSettings {
     #[serde(rename = "implicit")]
-    Implicit(Box<models::AwsImplicitAuthSettings>),
+    Implicit(models::AwsImplicitAuthSettings),
     #[serde(rename = "iam-role")]
-    IamRole(Box<models::AwsiamRoleAuthSettings>),
+    IamRole(models::AwsiamRoleAuthSettings),
     #[serde(rename = "secret-key")]
-    SecretKey(Box<models::AwsSecretKeyAuthSettings>),
+    SecretKey(models::AwsSecretKeyAuthSettings),
 }
 
 impl Default for AwsSecretsStoreConfigurationInputSettings {

@@ -18,11 +18,11 @@ pub struct ResourcePoolSubjectPolicyResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(rename = "component")]
-    pub component: Box<models::ComponentResponse>,
+    pub component: models::ComponentResponse,
     #[serde(rename = "pool")]
-    pub pool: Box<models::ResourcePoolResponse>,
+    pub pool: models::ResourcePoolResponse,
 }
 
 impl ResourcePoolSubjectPolicyResponseResources {
@@ -33,8 +33,8 @@ impl ResourcePoolSubjectPolicyResponseResources {
     ) -> ResourcePoolSubjectPolicyResponseResources {
         ResourcePoolSubjectPolicyResponseResources {
             user: None,
-            component: Box::new(component),
-            pool: Box::new(pool),
+            component,
+            pool,
         }
     }
 }

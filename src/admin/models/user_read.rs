@@ -69,7 +69,7 @@ pub struct UserRead {
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "username")]
-    pub username: Box<models::Username>,
+    pub username: models::Username,
     /// The email address associated with the account. For OAuth2 user accounts, this is the unique identifier for the user and is also used as the username.
     #[serde(
         rename = "email",
@@ -136,7 +136,7 @@ impl UserRead {
             job_title: None,
             metadata: None,
             id,
-            username: Box::new(username),
+            username,
             email: None,
             oauth_provider: None,
             oauth_id: None,

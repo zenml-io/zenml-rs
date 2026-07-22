@@ -18,7 +18,7 @@ pub struct SecretResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::SecretResponseBody>>>,
+    pub body: Option<Option<models::SecretResponseBody>>,
     /// Response metadata for secrets.
     #[serde(
         rename = "metadata",

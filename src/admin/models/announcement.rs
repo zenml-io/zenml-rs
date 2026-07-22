@@ -28,7 +28,7 @@ pub struct Announcement {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub link: Option<Option<Box<models::OrganizationLink>>>,
+    pub link: Option<Option<models::OrganizationLink>>,
     /// Announcement type used to communicate the message intent.
     #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
     pub r#type: Option<models::AnnouncementType>,

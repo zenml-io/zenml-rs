@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResourcePoolQueueItem {
     #[serde(rename = "request")]
-    pub request: Box<models::ResourceRequestResponse>,
+    pub request: models::ResourceRequestResponse,
     #[serde(rename = "priority")]
     pub priority: i32,
 }
@@ -21,9 +21,6 @@ pub struct ResourcePoolQueueItem {
 impl ResourcePoolQueueItem {
     /// Resource pool queue item.
     pub fn new(request: models::ResourceRequestResponse, priority: i32) -> ResourcePoolQueueItem {
-        ResourcePoolQueueItem {
-            request: Box::new(request),
-            priority,
-        }
+        ResourcePoolQueueItem { request, priority }
     }
 }

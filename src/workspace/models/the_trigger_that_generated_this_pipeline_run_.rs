@@ -12,12 +12,12 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TheTriggerThatGeneratedThisPipelineRun {
     #[serde(rename = "body", skip_serializing_if = "Option::is_none")]
-    pub body: Option<Box<models::PlatformEventTriggerResponseBody>>,
+    pub body: Option<models::PlatformEventTriggerResponseBody>,
     /// Response metadata for triggers.
     #[serde(rename = "metadata", skip_serializing_if = "Option::is_none")]
     pub metadata: Option<serde_json::Value>,
     #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
-    pub resources: Option<models::TriggerResponseResources>,
+    pub resources: Option<Box<models::TriggerResponseResources>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

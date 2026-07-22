@@ -26,7 +26,7 @@ pub struct ApiKeyResponseBody {
     #[serde(rename = "active", skip_serializing_if = "Option::is_none")]
     pub active: Option<bool>,
     #[serde(rename = "service_account")]
-    pub service_account: Box<models::ServiceAccountResponse>,
+    pub service_account: models::ServiceAccountResponse,
 }
 
 impl ApiKeyResponseBody {
@@ -41,7 +41,7 @@ impl ApiKeyResponseBody {
             updated,
             key: None,
             active: None,
-            service_account: Box::new(service_account),
+            service_account,
         }
     }
 }

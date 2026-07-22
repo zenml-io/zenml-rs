@@ -39,7 +39,7 @@ pub struct ComponentResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub connector: Option<Option<Box<models::ServiceConnectorResponse>>>,
+    pub connector: Option<Option<models::ServiceConnectorResponse>>,
 }
 
 impl ComponentResponseMetadata {

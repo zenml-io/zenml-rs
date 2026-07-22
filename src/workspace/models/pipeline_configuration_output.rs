@@ -79,49 +79,49 @@ pub struct PipelineConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub failure_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub failure_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "success_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub success_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub success_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "start_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub start_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "end_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub end_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "pause_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pause_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub pause_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "resume_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resume_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub resume_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "init_hook_source",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub init_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub init_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "init_hook_kwargs",
         default,
@@ -135,14 +135,14 @@ pub struct PipelineConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cleanup_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub cleanup_hook_source: Option<Option<serde_json::Value>>,
     #[serde(
         rename = "model",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::Model>>>,
+    pub model: Option<Option<models::Model>>,
     #[serde(
         rename = "parameters",
         default,
@@ -156,7 +156,7 @@ pub struct PipelineConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry: Option<Option<Box<models::StepRetryConfig>>>,
+    pub retry: Option<Option<models::StepRetryConfig>>,
     #[serde(rename = "substitutions", skip_serializing_if = "Option::is_none")]
     pub substitutions: Option<std::collections::HashMap<String, String>>,
     #[serde(
@@ -165,7 +165,7 @@ pub struct PipelineConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cache_policy: Option<Option<Box<models::CachePolicyInput>>>,
+    pub cache_policy: Option<Option<models::CachePolicyInput>>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "steps_to_skip", skip_serializing_if = "Option::is_none")]

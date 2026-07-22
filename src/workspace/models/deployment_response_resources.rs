@@ -18,7 +18,7 @@ pub struct DeploymentResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     /// The pipeline snapshot being deployed.
     #[serde(
         rename = "snapshot",
@@ -34,7 +34,7 @@ pub struct DeploymentResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub deployer: Option<Option<Box<models::ComponentResponse>>>,
+    pub deployer: Option<Option<models::ComponentResponse>>,
     /// The pipeline being deployed.
     #[serde(
         rename = "pipeline",
@@ -42,7 +42,7 @@ pub struct DeploymentResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline: Option<Option<Box<models::PipelineResponse>>>,
+    pub pipeline: Option<Option<models::PipelineResponse>>,
     #[serde(rename = "tags")]
     pub tags: Vec<models::TagResponse>,
     #[serde(rename = "visualizations", skip_serializing_if = "Option::is_none")]
@@ -54,7 +54,7 @@ pub struct DeploymentResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack: Option<Option<Box<models::StackResponse>>>,
+    pub stack: Option<Option<models::StackResponse>>,
 }
 
 impl DeploymentResponseResources {

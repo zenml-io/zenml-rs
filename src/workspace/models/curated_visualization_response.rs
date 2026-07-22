@@ -18,7 +18,7 @@ pub struct CuratedVisualizationResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::CuratedVisualizationResponseBody>>>,
+    pub body: Option<Option<models::CuratedVisualizationResponseBody>>,
     /// Response metadata for curated visualizations.
     #[serde(
         rename = "metadata",

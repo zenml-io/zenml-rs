@@ -18,7 +18,7 @@ pub struct PipelineSnapshotUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub name: Option<Option<Box<models::TheNameOfTheSnapshotIfSetToFalseTheNameWillBeRemoved>>>,
+    pub name: Option<Option<models::TheNameOfTheSnapshotIfSetToFalseTheNameWillBeRemoved>>,
     #[serde(
         rename = "description",
         default,

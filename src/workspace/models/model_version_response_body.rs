@@ -38,7 +38,7 @@ pub struct ModelVersionResponseBody {
     pub number: i32,
     /// The model containing version
     #[serde(rename = "model")]
-    pub model: Box<models::ModelResponse>,
+    pub model: models::ModelResponse,
 }
 
 impl ModelVersionResponseBody {
@@ -57,7 +57,7 @@ impl ModelVersionResponseBody {
             project_id,
             stage: None,
             number,
-            model: Box::new(model),
+            model,
         }
     }
 }

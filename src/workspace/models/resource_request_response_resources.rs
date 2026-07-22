@@ -18,14 +18,14 @@ pub struct ResourceRequestResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "component",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub component: Option<Option<Box<models::ComponentResponse>>>,
+    pub component: Option<Option<models::ComponentResponse>>,
     #[serde(
         rename = "step_run",
         default,
@@ -39,14 +39,14 @@ pub struct ResourceRequestResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline_run: Option<Option<Box<models::PipelineRunResponse>>>,
+    pub pipeline_run: Option<Option<models::PipelineRunResponse>>,
     #[serde(
         rename = "pool",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pool: Option<Option<Box<models::ResourcePoolResponse>>>,
+    pub pool: Option<Option<models::ResourcePoolResponse>>,
 }
 
 impl ResourceRequestResponseResources {

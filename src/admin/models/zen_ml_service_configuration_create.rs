@@ -24,7 +24,7 @@ pub struct ZenMlServiceConfigurationCreate {
     #[serde(rename = "analytics_enabled", skip_serializing_if = "Option::is_none")]
     pub analytics_enabled: Option<bool>,
     #[serde(rename = "secrets_store", skip_serializing_if = "Option::is_none")]
-    pub secrets_store: Option<Box<models::ZenMlServiceConfigurationCreateSecretsStore>>,
+    pub secrets_store: Option<models::ZenMlServiceConfigurationCreateSecretsStore>,
     #[serde(
         rename = "backup_secrets_store",
         default,
@@ -32,7 +32,7 @@ pub struct ZenMlServiceConfigurationCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub backup_secrets_store:
-        Option<Option<Box<models::ZenMlServiceConfigurationCreateBackupSecretsStore>>>,
+        Option<Option<models::ZenMlServiceConfigurationCreateBackupSecretsStore>>,
     /// Admin service configuration options.
     #[serde(
         rename = "admin",
@@ -40,7 +40,7 @@ pub struct ZenMlServiceConfigurationCreate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub admin: Option<Option<Box<models::ZenMlAdminServiceConfigurationInput>>>,
+    pub admin: Option<Option<models::ZenMlAdminServiceConfigurationInput>>,
 }
 
 impl ZenMlServiceConfigurationCreate {

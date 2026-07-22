@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ResourcePoolAllocation {
     #[serde(rename = "request")]
-    pub request: Box<models::ResourceRequestResponse>,
+    pub request: models::ResourceRequestResponse,
     #[serde(rename = "priority", deserialize_with = "Option::deserialize")]
     pub priority: Option<i32>,
     #[serde(rename = "allocated_at")]
@@ -28,7 +28,7 @@ impl ResourcePoolAllocation {
         allocated_at: chrono::NaiveDateTime,
     ) -> ResourcePoolAllocation {
         ResourcePoolAllocation {
-            request: Box::new(request),
+            request,
             priority,
             allocated_at,
         }

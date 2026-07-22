@@ -18,17 +18,14 @@ pub struct ComponentResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(rename = "flavor")]
-    pub flavor: Box<models::FlavorResponse>,
+    pub flavor: models::FlavorResponse,
 }
 
 impl ComponentResponseResources {
     /// Response resources for stack components.
     pub fn new(flavor: models::FlavorResponse) -> ComponentResponseResources {
-        ComponentResponseResources {
-            user: None,
-            flavor: Box::new(flavor),
-        }
+        ComponentResponseResources { user: None, flavor }
     }
 }

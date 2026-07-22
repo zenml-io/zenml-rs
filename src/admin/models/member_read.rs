@@ -18,21 +18,21 @@ pub struct MemberRead {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserRead>>>,
+    pub user: Option<Option<models::UserRead>>,
     #[serde(
         rename = "team",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub team: Option<Option<Box<models::TeamRead>>>,
+    pub team: Option<Option<models::TeamRead>>,
     #[serde(
         rename = "invitation",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub invitation: Option<Option<Box<models::InvitationRead>>>,
+    pub invitation: Option<Option<models::InvitationRead>>,
     #[serde(rename = "roles", skip_serializing_if = "Option::is_none")]
     pub roles: Option<Vec<models::MemberRoleAssignment>>,
 }

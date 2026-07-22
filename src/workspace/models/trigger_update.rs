@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "type")]
 pub enum TriggerUpdate {
     #[serde(rename = "schedule")]
-    Schedule(Box<models::ScheduleTriggerUpdate>),
+    Schedule(models::ScheduleTriggerUpdate),
     #[serde(rename = "platform_event")]
-    PlatformEvent(Box<models::PlatformEventTriggerUpdate>),
+    PlatformEvent(models::PlatformEventTriggerUpdate),
 }
 
 impl Default for TriggerUpdate {

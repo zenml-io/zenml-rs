@@ -25,7 +25,7 @@ pub struct ArtifactConfig {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<Option<Box<models::Version>>>,
+    pub version: Option<Option<models::Version>>,
     #[serde(
         rename = "tags",
         default,

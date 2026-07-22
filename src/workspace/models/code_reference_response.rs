@@ -18,7 +18,7 @@ pub struct CodeReferenceResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::CodeReferenceResponseBody>>>,
+    pub body: Option<Option<models::CodeReferenceResponseBody>>,
     /// Response metadata for code references.
     #[serde(
         rename = "metadata",

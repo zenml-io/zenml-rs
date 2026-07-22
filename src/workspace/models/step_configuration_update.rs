@@ -50,14 +50,14 @@ pub struct StepConfigurationUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step_operator: Option<Option<Box<models::StepOperator>>>,
+    pub step_operator: Option<Option<models::StepOperator>>,
     #[serde(
         rename = "experiment_tracker",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub experiment_tracker: Option<Option<Box<models::ExperimentTracker>>>,
+    pub experiment_tracker: Option<Option<models::ExperimentTracker>>,
     /// Configuration for the code repository.
     #[serde(
         rename = "parameters",
@@ -141,7 +141,7 @@ pub struct StepConfigurationUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::Model>>>,
+    pub model: Option<Option<models::Model>>,
     /// The retry configuration for the step.
     #[serde(
         rename = "retry",
@@ -149,7 +149,7 @@ pub struct StepConfigurationUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry: Option<Option<Box<models::StepRetryConfig>>>,
+    pub retry: Option<Option<models::StepRetryConfig>>,
     /// The substitutions for the step.
     #[serde(
         rename = "substitutions",
@@ -165,7 +165,7 @@ pub struct StepConfigurationUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cache_policy: Option<Option<Box<models::CachePolicyInput>>>,
+    pub cache_policy: Option<Option<models::CachePolicyInput>>,
     /// The step runtime. If not configured, the step will run inline unless a step operator or docker/resource settings are configured. This is only applicable for dynamic pipelines.
     #[serde(
         rename = "runtime",
@@ -187,7 +187,7 @@ pub struct StepConfigurationUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub group: Option<Option<Box<models::GroupInfo>>>,
+    pub group: Option<Option<models::GroupInfo>>,
     #[serde(rename = "outputs", skip_serializing_if = "Option::is_none")]
     pub outputs: Option<std::collections::HashMap<String, models::PartialArtifactConfiguration>>,
 }

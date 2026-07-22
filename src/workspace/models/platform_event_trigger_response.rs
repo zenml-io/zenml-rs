@@ -18,7 +18,7 @@ pub struct PlatformEventTriggerResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::PlatformEventTriggerResponseBody>>>,
+    pub body: Option<Option<models::PlatformEventTriggerResponseBody>>,
     /// Response metadata for triggers.
     #[serde(
         rename = "metadata",

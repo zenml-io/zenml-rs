@@ -26,7 +26,7 @@ pub struct ArtifactVersionResponseBody {
     #[serde(rename = "project_id")]
     pub project_id: uuid::Uuid,
     #[serde(rename = "artifact")]
-    pub artifact: Box<models::ArtifactResponse>,
+    pub artifact: models::ArtifactResponse,
     #[serde(rename = "version")]
     pub version: String,
     #[serde(rename = "uri")]
@@ -81,7 +81,7 @@ impl ArtifactVersionResponseBody {
             updated,
             user_id: None,
             project_id,
-            artifact: Box::new(artifact),
+            artifact,
             version,
             uri,
             r#type,

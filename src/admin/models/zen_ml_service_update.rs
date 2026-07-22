@@ -19,7 +19,7 @@ pub struct ZenMlServiceUpdate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub configuration: Option<Option<Box<models::ZenMlServiceConfigurationUpdate>>>,
+    pub configuration: Option<Option<models::ZenMlServiceConfigurationUpdate>>,
 }
 
 impl ZenMlServiceUpdate {

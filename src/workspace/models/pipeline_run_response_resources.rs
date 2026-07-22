@@ -18,63 +18,63 @@ pub struct PipelineRunResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(
         rename = "snapshot",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub snapshot: Option<Option<Box<models::PipelineSnapshotResponse>>>,
+    pub snapshot: Option<Option<models::PipelineSnapshotResponse>>,
     #[serde(
         rename = "source_snapshot",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub source_snapshot: Option<Option<Box<models::PipelineSnapshotResponse>>>,
+    pub source_snapshot: Option<Option<models::PipelineSnapshotResponse>>,
     #[serde(
         rename = "stack",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack: Option<Option<Box<models::StackResponse>>>,
+    pub stack: Option<Option<models::StackResponse>>,
     #[serde(
         rename = "pipeline",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline: Option<Option<Box<models::PipelineResponse>>>,
+    pub pipeline: Option<Option<models::PipelineResponse>>,
     #[serde(
         rename = "build",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub build: Option<Option<Box<models::PipelineBuildResponse>>>,
+    pub build: Option<Option<models::PipelineBuildResponse>>,
     #[serde(
         rename = "schedule",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule: Option<Option<Box<models::ScheduleResponse>>>,
+    pub schedule: Option<Option<models::ScheduleResponse>>,
     #[serde(
         rename = "code_reference",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub code_reference: Option<Option<Box<models::CodeReferenceResponse>>>,
+    pub code_reference: Option<Option<models::CodeReferenceResponse>>,
     #[serde(
         rename = "model_version",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model_version: Option<Option<Box<models::ModelVersionResponse>>>,
+    pub model_version: Option<Option<models::ModelVersionResponse>>,
     #[serde(rename = "tags")]
     pub tags: Vec<models::TagResponse>,
     #[serde(

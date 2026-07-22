@@ -41,7 +41,7 @@ pub struct ArtifactVersionRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub version: Option<Option<Box<models::VersionOfTheArtifact>>>,
+    pub version: Option<Option<models::VersionOfTheArtifact>>,
     #[serde(rename = "has_custom_name", skip_serializing_if = "Option::is_none")]
     pub has_custom_name: Option<bool>,
     #[serde(rename = "type")]

@@ -26,7 +26,7 @@ pub struct ServiceConnectorResponseBody {
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "connector_type")]
-    pub connector_type: Box<models::TheTypeOfServiceConnector>,
+    pub connector_type: models::TheTypeOfServiceConnector,
     #[serde(rename = "auth_method")]
     pub auth_method: String,
     #[serde(rename = "resource_types", skip_serializing_if = "Option::is_none")]
@@ -69,7 +69,7 @@ impl ServiceConnectorResponseBody {
             updated,
             user_id: None,
             description: None,
-            connector_type: Box::new(connector_type),
+            connector_type,
             auth_method,
             resource_types: None,
             resource_id: None,

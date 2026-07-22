@@ -19,7 +19,7 @@ pub struct ModelVersionArtifactResponseBody {
     #[serde(rename = "model_version")]
     pub model_version: uuid::Uuid,
     #[serde(rename = "artifact_version")]
-    pub artifact_version: Box<models::ArtifactVersionResponse>,
+    pub artifact_version: models::ArtifactVersionResponse,
 }
 
 impl ModelVersionArtifactResponseBody {
@@ -34,7 +34,7 @@ impl ModelVersionArtifactResponseBody {
             created,
             updated,
             model_version,
-            artifact_version: Box::new(artifact_version),
+            artifact_version,
         }
     }
 }

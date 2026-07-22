@@ -75,14 +75,14 @@ pub struct PipelineRunConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub schedule: Option<Option<Box<models::Schedule>>>,
+    pub schedule: Option<Option<models::Schedule>>,
     #[serde(
         rename = "build",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub build: Option<Option<Box<models::Build>>>,
+    pub build: Option<Option<models::Build>>,
     /// Configurations for the steps of the pipeline run.
     #[serde(
         rename = "steps",
@@ -142,7 +142,7 @@ pub struct PipelineRunConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::Model>>>,
+    pub model: Option<Option<models::Model>>,
     /// Configuration for the code repository.
     #[serde(
         rename = "parameters",
@@ -158,7 +158,7 @@ pub struct PipelineRunConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry: Option<Option<Box<models::StepRetryConfig>>>,
+    pub retry: Option<Option<models::StepRetryConfig>>,
     /// The init hook source for the pipeline run.
     #[serde(
         rename = "init_hook_source",
@@ -246,7 +246,7 @@ pub struct PipelineRunConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cache_policy: Option<Option<Box<models::CachePolicyInput>>>,
+    pub cache_policy: Option<Option<models::CachePolicyInput>>,
     /// The execution mode for the pipeline run.
     #[serde(
         rename = "execution_mode",

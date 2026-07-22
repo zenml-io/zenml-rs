@@ -27,7 +27,7 @@ pub struct ServiceConnectorResourcesModel {
     )]
     pub name: Option<Option<String>>,
     #[serde(rename = "connector_type")]
-    pub connector_type: Box<models::TheTypeOfServiceConnector>,
+    pub connector_type: models::TheTypeOfServiceConnector,
     #[serde(rename = "resources", skip_serializing_if = "Option::is_none")]
     pub resources: Option<Vec<models::ServiceConnectorTypedResourcesModel>>,
     #[serde(
@@ -47,7 +47,7 @@ impl ServiceConnectorResourcesModel {
         ServiceConnectorResourcesModel {
             id: None,
             name: None,
-            connector_type: Box::new(connector_type),
+            connector_type,
             resources: None,
             error: None,
         }

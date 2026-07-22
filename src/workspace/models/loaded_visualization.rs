@@ -15,15 +15,12 @@ pub struct LoadedVisualization {
     #[serde(rename = "type")]
     pub r#type: models::VisualizationType,
     #[serde(rename = "value")]
-    pub value: Box<models::Value>,
+    pub value: models::Value,
 }
 
 impl LoadedVisualization {
     /// Model for loaded visualizations.
     pub fn new(r#type: models::VisualizationType, value: models::Value) -> LoadedVisualization {
-        LoadedVisualization {
-            r#type,
-            value: Box::new(value),
-        }
+        LoadedVisualization { r#type, value }
     }
 }

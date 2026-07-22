@@ -37,9 +37,9 @@ pub struct WorkspaceRead {
     )]
     pub logo_url: Option<Option<String>>,
     #[serde(rename = "organization")]
-    pub organization: Box<models::OrganizationRead>,
+    pub organization: models::OrganizationRead,
     #[serde(rename = "owner")]
-    pub owner: Box<models::UserRead>,
+    pub owner: models::UserRead,
     /// Whether the workspace is managed by ZenML Pro or managed externally and enrolled.
     #[serde(rename = "is_managed", skip_serializing_if = "Option::is_none")]
     pub is_managed: Option<bool>,
@@ -56,7 +56,7 @@ pub struct WorkspaceRead {
     pub enrollment_key: Option<Option<String>>,
     /// The ZenML service.
     #[serde(rename = "zenml_service")]
-    pub zenml_service: Box<models::ZenMlServiceRead>,
+    pub zenml_service: models::ZenMlServiceRead,
     /// The usage counts of the workspace.
     #[serde(rename = "usage_counts")]
     pub usage_counts: std::collections::HashMap<String, i32>,
@@ -105,12 +105,12 @@ impl WorkspaceRead {
             display_name,
             description: None,
             logo_url: None,
-            organization: Box::new(organization),
-            owner: Box::new(owner),
+            organization,
+            owner,
             is_managed: None,
             workspace_type: None,
             enrollment_key: None,
-            zenml_service: Box::new(zenml_service),
+            zenml_service,
             usage_counts,
             desired_state,
             state_reason,

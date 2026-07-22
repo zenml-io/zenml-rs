@@ -88,7 +88,7 @@ automatically spaced 100ms apart to stay under server rate limits — tune with
 
 The generator runs npx with the repo root as working directory, so
 `openapitools.json` at the repo root is picked up and pins the
-openapi-generator version (currently 7.23.0) — keep that file where it is.
+openapi-generator version — keep that file where it is.
 
 Verify with:
 

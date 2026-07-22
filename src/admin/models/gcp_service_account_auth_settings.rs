@@ -21,7 +21,7 @@ pub struct GcpServiceAccountAuthSettings {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub auth_config: Option<Option<Box<models::GcpServiceAccountAuthConfig>>>,
+    pub auth_config: Option<Option<models::GcpServiceAccountAuthConfig>>,
     /// The ID of a secret containing the service connector authentication configuration to use for the secrets store. If this field is set, the auth_config field is ignored. The secret is expected to contain the same fields supported by the auth_config field.
     #[serde(
         rename = "auth_config_secret",

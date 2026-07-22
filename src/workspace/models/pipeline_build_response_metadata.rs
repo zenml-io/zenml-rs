@@ -18,14 +18,14 @@ pub struct PipelineBuildResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pipeline: Option<Option<Box<models::PipelineResponse>>>,
+    pub pipeline: Option<Option<models::PipelineResponse>>,
     #[serde(
         rename = "stack",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub stack: Option<Option<Box<models::StackResponse>>>,
+    pub stack: Option<Option<models::StackResponse>>,
     #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
     pub images: Option<std::collections::HashMap<String, models::BuildItem>>,
     #[serde(

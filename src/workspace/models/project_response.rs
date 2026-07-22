@@ -18,14 +18,14 @@ pub struct ProjectResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ProjectResponseBody>>>,
+    pub body: Option<Option<models::ProjectResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::ProjectResponseMetadata>>>,
+    pub metadata: Option<Option<models::ProjectResponseMetadata>>,
     /// Class for all resource models associated with the project entity.
     #[serde(
         rename = "resources",

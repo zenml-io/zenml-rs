@@ -18,14 +18,14 @@ pub struct ModelResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ModelResponseBody>>>,
+    pub body: Option<Option<models::ModelResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::ModelResponseMetadata>>>,
+    pub metadata: Option<Option<models::ModelResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,

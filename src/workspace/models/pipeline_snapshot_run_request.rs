@@ -18,7 +18,7 @@ pub struct PipelineSnapshotRunRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub run_configuration: Option<Option<Box<models::PipelineRunConfiguration>>>,
+    pub run_configuration: Option<Option<models::PipelineRunConfiguration>>,
     #[serde(
         rename = "step_run",
         default,

@@ -18,7 +18,7 @@ pub struct ErrorModel {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub detail: Option<Option<Box<serde_json::Value>>>,
+    pub detail: Option<Option<serde_json::Value>>,
 }
 
 impl ErrorModel {

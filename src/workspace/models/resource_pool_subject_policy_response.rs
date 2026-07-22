@@ -18,7 +18,7 @@ pub struct ResourcePoolSubjectPolicyResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ResourcePoolSubjectPolicyResponseBody>>>,
+    pub body: Option<Option<models::ResourcePoolSubjectPolicyResponseBody>>,
     /// Response metadata for resource pool subject policies.
     #[serde(
         rename = "metadata",

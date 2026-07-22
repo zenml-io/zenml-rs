@@ -35,7 +35,7 @@ pub struct OrganizationRead {
     #[serde(rename = "updated")]
     pub updated: chrono::NaiveDateTime,
     #[serde(rename = "owner")]
-    pub owner: Box<models::UserRead>,
+    pub owner: models::UserRead,
     /// User-defined organization links shown in the dashboard.
     #[serde(rename = "links", skip_serializing_if = "Option::is_none")]
     pub links: Option<Vec<models::OrganizationLink>>,
@@ -87,7 +87,7 @@ impl OrganizationRead {
             id,
             created,
             updated,
-            owner: Box::new(owner),
+            owner,
             links: None,
             announcements: None,
             trusted_domains: None,

@@ -143,7 +143,7 @@ pub struct PipelineConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::Model>>>,
+    pub model: Option<Option<models::Model>>,
     /// Configuration for the code repository.
     #[serde(
         rename = "parameters",
@@ -158,7 +158,7 @@ pub struct PipelineConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry: Option<Option<Box<models::StepRetryConfig>>>,
+    pub retry: Option<Option<models::StepRetryConfig>>,
     #[serde(rename = "substitutions", skip_serializing_if = "Option::is_none")]
     pub substitutions: Option<std::collections::HashMap<String, String>>,
     #[serde(
@@ -167,7 +167,7 @@ pub struct PipelineConfigurationInput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cache_policy: Option<Option<Box<models::CachePolicyInput>>>,
+    pub cache_policy: Option<Option<models::CachePolicyInput>>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "steps_to_skip", skip_serializing_if = "Option::is_none")]

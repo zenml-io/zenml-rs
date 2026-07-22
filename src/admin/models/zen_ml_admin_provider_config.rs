@@ -27,7 +27,7 @@ pub struct ZenMlAdminProviderConfig {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub argocd: Option<Option<Box<models::ZenMlAdminArgoCdProviderConfig>>>,
+    pub argocd: Option<Option<models::ZenMlAdminArgoCdProviderConfig>>,
 }
 
 impl ZenMlAdminProviderConfig {

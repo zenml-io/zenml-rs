@@ -352,12 +352,7 @@ pub struct ListServiceConnectorResourcesOptions {
     pub resource_type: Option<String>,
     pub resource_id: Option<String>,
     pub labels_str: Option<String>,
-    pub request_body: Option<
-        std::collections::HashMap<
-            String,
-            models::ListServiceConnectorsApiV1ServiceConnectorsGetRequestValue,
-        >,
-    >,
+    pub request_body: Option<std::collections::HashMap<String, String>>,
 }
 
 /// List resources that can be accessed by service connectors.  Args:     filter_model: The filter model to use when fetching service         connectors.     project_name_or_id: Optional name or ID of the project.     auth_context: Authentication context.  Returns:     The matching list of resources that available service     connectors have access to.
@@ -504,12 +499,7 @@ pub struct ListServiceConnectorsOptions {
     pub resource_type: Option<String>,
     pub resource_id: Option<String>,
     pub labels_str: Option<String>,
-    pub request_body: Option<
-        std::collections::HashMap<
-            String,
-            models::ListServiceConnectorsApiV1ServiceConnectorsGetRequestValue,
-        >,
-    >,
+    pub request_body: Option<std::collections::HashMap<String, String>>,
 }
 
 /// Get a list of all service connectors.  Args:     connector_filter_model: Filter model used for pagination, sorting,         filtering     project_name_or_id: Optional name or ID of the project to filter by.     expand_secrets: Whether to expand secrets or not.     hydrate: Flag deciding whether to hydrate the output model(s)         by including metadata fields in the response.  Returns:     Page with list of service connectors matching the filter criteria.

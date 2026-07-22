@@ -18,21 +18,21 @@ pub struct StepRunResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::StepRunResponseBody>>>,
+    pub body: Option<Option<models::StepRunResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::StepRunResponseMetadata>>>,
+    pub metadata: Option<Option<models::StepRunResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<models::StepRunResponseResources>>,
+    pub resources: Option<Option<Box<models::StepRunResponseResources>>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

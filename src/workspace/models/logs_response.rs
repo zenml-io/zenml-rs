@@ -18,14 +18,14 @@ pub struct LogsResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::LogsResponseBody>>>,
+    pub body: Option<Option<models::LogsResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::LogsResponseMetadata>>>,
+    pub metadata: Option<Option<models::LogsResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,

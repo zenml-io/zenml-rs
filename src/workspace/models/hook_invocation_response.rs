@@ -18,14 +18,14 @@ pub struct HookInvocationResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::HookInvocationResponseBody>>>,
+    pub body: Option<Option<models::HookInvocationResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::HookInvocationResponseMetadata>>>,
+    pub metadata: Option<Option<models::HookInvocationResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,

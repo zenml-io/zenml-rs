@@ -18,17 +18,14 @@ pub struct RunWaitConditionResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     #[serde(rename = "run")]
     pub run: Box<models::PipelineRunResponse>,
 }
 
 impl RunWaitConditionResponseResources {
     /// Resource model for wait condition responses.
-    pub fn new(run: models::PipelineRunResponse) -> RunWaitConditionResponseResources {
-        RunWaitConditionResponseResources {
-            user: None,
-            run: Box::new(run),
-        }
+    pub fn new(run: Box<models::PipelineRunResponse>) -> RunWaitConditionResponseResources {
+        RunWaitConditionResponseResources { user: None, run }
     }
 }

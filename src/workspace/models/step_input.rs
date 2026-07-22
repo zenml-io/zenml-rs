@@ -13,11 +13,11 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StepInput {
     #[serde(rename = "spec")]
-    pub spec: Box<models::StepSpecInput>,
+    pub spec: models::StepSpecInput,
     #[serde(rename = "config")]
-    pub config: Box<models::StepConfigurationInput>,
+    pub config: models::StepConfigurationInput,
     #[serde(rename = "step_config_overrides")]
-    pub step_config_overrides: Box<models::StepConfigurationInput>,
+    pub step_config_overrides: models::StepConfigurationInput,
 }
 
 impl StepInput {
@@ -28,9 +28,9 @@ impl StepInput {
         step_config_overrides: models::StepConfigurationInput,
     ) -> StepInput {
         StepInput {
-            spec: Box::new(spec),
-            config: Box::new(config),
-            step_config_overrides: Box::new(step_config_overrides),
+            spec,
+            config,
+            step_config_overrides,
         }
     }
 }

@@ -18,14 +18,14 @@ pub struct ServiceAccountResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ServiceAccountResponseBody>>>,
+    pub body: Option<Option<models::ServiceAccountResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::ServiceAccountResponseMetadata>>>,
+    pub metadata: Option<Option<models::ServiceAccountResponseMetadata>>,
     /// Class for all resource models associated with the service account entity.
     #[serde(
         rename = "resources",

@@ -13,11 +13,11 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "type")]
 pub enum GroupingsInner {
     #[serde(rename = "pipeline")]
-    Pipeline(Box<models::SimpleGrouping>),
+    Pipeline(models::SimpleGrouping),
     #[serde(rename = "time")]
-    Time(Box<models::TimeGrouping>),
+    Time(models::TimeGrouping),
     #[serde(rename = "metadata")]
-    Metadata(Box<models::MetadataGrouping>),
+    Metadata(models::MetadataGrouping),
 }
 
 impl Default for GroupingsInner {

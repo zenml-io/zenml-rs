@@ -32,7 +32,7 @@ pub struct PartialArtifactConfiguration {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub artifact_config: Option<Option<Box<models::ArtifactConfig>>>,
+    pub artifact_config: Option<Option<models::ArtifactConfig>>,
 }
 
 impl PartialArtifactConfiguration {

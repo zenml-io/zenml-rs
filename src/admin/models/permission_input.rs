@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PermissionInput {
     #[serde(rename = "resource")]
-    pub resource: Box<models::UnscopedResource>,
+    pub resource: models::UnscopedResource,
     #[serde(rename = "action")]
     pub action: String,
 }
@@ -21,9 +21,6 @@ pub struct PermissionInput {
 impl PermissionInput {
     /// Permission model.
     pub fn new(resource: models::UnscopedResource, action: String) -> PermissionInput {
-        PermissionInput {
-            resource: Box::new(resource),
-            action,
-        }
+        PermissionInput { resource, action }
     }
 }

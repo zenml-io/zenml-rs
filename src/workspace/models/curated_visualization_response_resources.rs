@@ -18,10 +18,10 @@ pub struct CuratedVisualizationResponseResources {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub user: Option<Option<Box<models::UserResponse>>>,
+    pub user: Option<Option<models::UserResponse>>,
     /// Artifact visualization that is surfaced through this curated visualization.
     #[serde(rename = "artifact_visualization")]
-    pub artifact_visualization: Box<models::ArtifactVisualizationResponse>,
+    pub artifact_visualization: models::ArtifactVisualizationResponse,
 }
 
 impl CuratedVisualizationResponseResources {
@@ -31,7 +31,7 @@ impl CuratedVisualizationResponseResources {
     ) -> CuratedVisualizationResponseResources {
         CuratedVisualizationResponseResources {
             user: None,
-            artifact_visualization: Box::new(artifact_visualization),
+            artifact_visualization,
         }
     }
 }

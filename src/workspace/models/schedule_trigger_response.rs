@@ -18,7 +18,7 @@ pub struct ScheduleTriggerResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::ScheduleTriggerResponseBody>>>,
+    pub body: Option<Option<models::ScheduleTriggerResponseBody>>,
     /// Response metadata for triggers.
     #[serde(
         rename = "metadata",

@@ -18,21 +18,21 @@ pub struct RunWaitConditionResponse {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub body: Option<Option<Box<models::RunWaitConditionResponseBody>>>,
+    pub body: Option<Option<models::RunWaitConditionResponseBody>>,
     #[serde(
         rename = "metadata",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub metadata: Option<Option<Box<models::RunWaitConditionResponseMetadata>>>,
+    pub metadata: Option<Option<models::RunWaitConditionResponseMetadata>>,
     #[serde(
         rename = "resources",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub resources: Option<Option<models::RunWaitConditionResponseResources>>,
+    pub resources: Option<Option<Box<models::RunWaitConditionResponseResources>>>,
     #[serde(rename = "id")]
     pub id: uuid::Uuid,
     #[serde(rename = "permission_denied", skip_serializing_if = "Option::is_none")]

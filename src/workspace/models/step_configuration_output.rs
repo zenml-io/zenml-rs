@@ -50,14 +50,14 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub step_operator: Option<Option<Box<models::StepOperator>>>,
+    pub step_operator: Option<Option<models::StepOperator>>,
     #[serde(
         rename = "experiment_tracker",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub experiment_tracker: Option<Option<Box<models::ExperimentTracker>>>,
+    pub experiment_tracker: Option<Option<models::ExperimentTracker>>,
     #[serde(rename = "parameters", skip_serializing_if = "Option::is_none")]
     pub parameters: Option<std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "settings", skip_serializing_if = "Option::is_none")]
@@ -77,7 +77,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub failure_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub failure_hook_source: Option<Option<serde_json::Value>>,
     /// The success hook source for the step.
     #[serde(
         rename = "success_hook_source",
@@ -85,7 +85,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub success_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub success_hook_source: Option<Option<serde_json::Value>>,
     /// The start hook source for the step.
     #[serde(
         rename = "start_hook_source",
@@ -93,7 +93,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub start_hook_source: Option<Option<serde_json::Value>>,
     /// The end hook source for the step.
     #[serde(
         rename = "end_hook_source",
@@ -101,7 +101,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_hook_source: Option<Option<Box<serde_json::Value>>>,
+    pub end_hook_source: Option<Option<serde_json::Value>>,
     /// The model to use for the step.
     #[serde(
         rename = "model",
@@ -109,7 +109,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub model: Option<Option<Box<models::Model>>>,
+    pub model: Option<Option<models::Model>>,
     /// The retry configuration for the step.
     #[serde(
         rename = "retry",
@@ -117,11 +117,11 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub retry: Option<Option<Box<models::StepRetryConfig>>>,
+    pub retry: Option<Option<models::StepRetryConfig>>,
     #[serde(rename = "substitutions", skip_serializing_if = "Option::is_none")]
     pub substitutions: Option<std::collections::HashMap<String, String>>,
     #[serde(rename = "cache_policy", skip_serializing_if = "Option::is_none")]
-    pub cache_policy: Option<Box<models::CachePolicyInput>>,
+    pub cache_policy: Option<models::CachePolicyInput>,
     /// The step runtime. If not configured, the step will run inline unless a step operator or docker/resource settings are configured. This is only applicable for dynamic pipelines.
     #[serde(
         rename = "runtime",
@@ -143,7 +143,7 @@ pub struct StepConfigurationOutput {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub group: Option<Option<Box<models::GroupInfo>>>,
+    pub group: Option<Option<models::GroupInfo>>,
     #[serde(rename = "outputs", skip_serializing_if = "Option::is_none")]
     pub outputs: Option<std::collections::HashMap<String, models::ArtifactConfigurationInput>>,
     #[serde(rename = "name")]

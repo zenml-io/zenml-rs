@@ -30,7 +30,7 @@ pub struct CallStep {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub selector: Option<Option<Box<serde_json::Value>>>,
+    pub selector: Option<Option<serde_json::Value>>,
 }
 
 impl CallStep {

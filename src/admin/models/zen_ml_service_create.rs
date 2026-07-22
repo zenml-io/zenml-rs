@@ -19,7 +19,7 @@ pub struct ZenMlServiceCreate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub configuration: Option<Option<Box<models::ZenMlServiceConfigurationCreate>>>,
+    pub configuration: Option<Option<models::ZenMlServiceConfigurationCreate>>,
     /// Information about the service status. Can be set for enrolled workspaces to indicate the initial status of the service. Ignored for managed workspaces.
     #[serde(
         rename = "status",
@@ -27,7 +27,7 @@ pub struct ZenMlServiceCreate {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub status: Option<Option<Box<models::ZenMlServiceStatus>>>,
+    pub status: Option<Option<models::ZenMlServiceStatus>>,
 }
 
 impl ZenMlServiceCreate {

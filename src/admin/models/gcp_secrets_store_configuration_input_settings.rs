@@ -14,9 +14,9 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "auth_method")]
 pub enum GcpSecretsStoreConfigurationInputSettings {
     #[serde(rename = "service-account")]
-    ServiceAccount(Box<models::GcpServiceAccountAuthSettings>),
+    ServiceAccount(models::GcpServiceAccountAuthSettings),
     #[serde(rename = "external-account")]
-    ExternalAccount(Box<models::GcpExternalAccountAuthSettings>),
+    ExternalAccount(models::GcpExternalAccountAuthSettings),
 }
 
 impl Default for GcpSecretsStoreConfigurationInputSettings {

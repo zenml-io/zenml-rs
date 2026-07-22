@@ -24,7 +24,7 @@ pub struct CodeReferenceResponseBody {
     pub subdirectory: String,
     /// The repository of the code reference.
     #[serde(rename = "code_repository")]
-    pub code_repository: Box<models::CodeRepositoryResponse>,
+    pub code_repository: models::CodeRepositoryResponse,
 }
 
 impl CodeReferenceResponseBody {
@@ -41,7 +41,7 @@ impl CodeReferenceResponseBody {
             updated,
             commit,
             subdirectory,
-            code_repository: Box::new(code_repository),
+            code_repository,
         }
     }
 }

@@ -13,9 +13,9 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "source")]
 pub enum MetricsInner {
     #[serde(rename = "cached_step_count")]
-    CachedStepCount(Box<models::SimpleMetric>),
+    CachedStepCount(models::SimpleMetric),
     #[serde(rename = "metadata")]
-    Metadata(Box<models::MetadataMetric>),
+    Metadata(models::MetadataMetric),
 }
 
 impl Default for MetricsInner {

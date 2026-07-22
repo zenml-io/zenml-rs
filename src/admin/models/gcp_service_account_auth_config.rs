@@ -16,7 +16,7 @@ pub struct GcpServiceAccountAuthConfig {
     #[serde(rename = "project_id")]
     pub project_id: String,
     #[serde(rename = "service_account_json")]
-    pub service_account_json: Box<models::ServiceAccountJson>,
+    pub service_account_json: models::ServiceAccountJson,
 }
 
 impl GcpServiceAccountAuthConfig {
@@ -27,7 +27,7 @@ impl GcpServiceAccountAuthConfig {
     ) -> GcpServiceAccountAuthConfig {
         GcpServiceAccountAuthConfig {
             project_id,
-            service_account_json: Box::new(service_account_json),
+            service_account_json,
         }
     }
 }

@@ -42,7 +42,7 @@ pub struct RunWaitConditionResponseMetadata {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub result: Option<Option<Box<serde_json::Value>>>,
+    pub result: Option<Option<serde_json::Value>>,
 }
 
 impl RunWaitConditionResponseMetadata {
