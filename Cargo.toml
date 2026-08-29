@@ -3,8 +3,10 @@ name = "zenml_client"
 version = "0.1.0"
 authors = ["ProMetronics Team"]
 description = "A client for interacting with the pro version of ZenML"
-license = "MIT"
+license = "Apache-2.0"
 edition = "2021"
+# Dev-only tooling; never ship it to users or build it with the crate.
+exclude = ["scripts/"]
 
 [dependencies]
 serde = { version = "^1.0", features = ["derive"] }
