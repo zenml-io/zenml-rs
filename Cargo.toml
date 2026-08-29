@@ -1,0 +1,26 @@
+[package]
+name = "zenml_client"
+version = "0.1.0"
+authors = ["ProMetronics Team"]
+description = "A client for interacting with the pro version of ZenML"
+license = "Apache-2.0"
+edition = "2021"
+# Dev-only tooling; never ship it to users or build it with the crate.
+exclude = ["scripts/"]
+
+[dependencies]
+serde = { version = "^1.0", features = ["derive"] }
+serde_with = { version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "^1.0"
+serde_repr = "^0.1"
+url = "^2.5"
+uuid = { version = "^1.8", features = ["serde", "v4"] }
+chrono = { version = "^0.4", features = ["serde"] }
+reqwest = { version = "^0.12", default-features = false, features = ["json", "multipart"] }
+tokio = { version = "^1.0", features = ["full"] }
+thiserror = { version = "^2.0" }
+
+[features]
+default = ["rustls-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls-tls = ["reqwest/rustls-tls"]
